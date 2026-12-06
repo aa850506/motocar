@@ -230,6 +230,12 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .big{font-family:"Alfa Slab One",serif;font-size:34px;color:var(--red);margin:4px 0 12px}
 .hi{padding-left:1.2em;margin:8px 0}
 .calc{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px}
+.ptab{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.ptab th,.ptab td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.ptab th:first-child,.ptab td:first-child{text-align:left}
+.ptab td.m{font-weight:900;color:var(--red);font-size:17px}
+.dpin{width:9em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;font-size:16px;background:var(--card)}
+.warn{color:var(--red);font-weight:700}
 .calc h3{font-family:"Noto Sans TC",sans-serif;font-size:17px;margin-bottom:6px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
 .row input[type=range]{flex:1;accent-color:var(--red);min-width:140px}
@@ -244,6 +250,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <div class="toast" id="toast" hidden></div>
 
 <script src="bikes.js"></script>
+<script src="rates.js"></script>
 <script>
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
@@ -304,10 +311,12 @@ function detail(b){
   <p id="dDesc"></p><ul class="hi" id="dHi"></ul></div>
   <div><div class="big">${fmt(b.price)}</div>
   <table class="spec"><tbody>${[['狀態',b.status],['車況',b.condition],['品牌',b.brand],['車型',b.model],['類別',b.category],['年份',b.year?b.year+' 年':''],['里程',b.mileage!=null?b.mileage.toLocaleString('zh-TW')+' km':''],['排氣量',b.cc],['顏色',b.color]].filter(r=>r[1]).map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>
-  <div class="calc"><h3>分期試算</h3>
-   <div class="row"><span>頭期款</span><input type="range" id="dp" min="0" max="50" step="5" value="20"><output id="dpo" class="nw"></output></div>
-   <div class="row"><span>期數</span><div class="seg" id="tm">${[12,24,36].map(t=>`<button data-t="${t}" aria-pressed="${t===24}">${t} 期</button>`).join('')}</div></div>
-   <div class="row"><span>月付約</span><span class="mo" id="mo"></span></div><div class="meta" id="mx"></div></div>
+  ${window.__RATES__?`<div class="calc"><h3>分期試算</h3>
+   <div class="row"><span>身分</span><div class="seg" id="who"><button data-w="local" aria-pressed="true">台灣人／外籍學生</button><button data-w="migrant" aria-pressed="false">移工</button></div></div>
+   <div class="row"><label for="dpIn">頭期款</label><input class="dpin" id="dpIn" type="number" inputmode="numeric" min="0" step="1000"> 元</div>
+   <div id="amt" class="meta" style="margin:4px 0"></div>
+   <div class="scroll"><table class="ptab" id="ptab"></table></div>
+   <div class="meta" id="mx" style="margin-top:8px"></div></div>`:''}
   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">${b.status!=='已售出'?`<button class="btn p" id="dBook" style="flex:1">預約看這台</button>`:''}${st.canEdit?`<button class="btn" id="dEdit">編輯</button>`:''}</div></div></div>`;
  $('#dDesc').textContent=b.desc||'';
  $('#dHi').innerHTML=(b.highlights||[]).map(h=>`<li>${esc(h)}</li>`).join('');
@@ -318,11 +327,30 @@ function detail(b){
  gs.onscroll=()=>{const i=cur();$('#dB').querySelectorAll('.dots img').forEach((d,j)=>d.classList.toggle('on',i===j))};
  const dots=$('#dots');if(dots)dots.onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)};
  dlg.onkeydown=e=>{if(e.key==='ArrowRight')go(Math.min(ph.length-1,cur()+1));if(e.key==='ArrowLeft')go(Math.max(0,cur()-1))};
- let term=24;
- const calc=()=>{const d=+$('#dp').value,P=b.price*(1-d/100),r=.039/12,mo=P*r/(1-(1+r)**(-term));$('#dpo').textContent=d+'%（'+fmt(b.price*d/100)+'）';$('#mo').textContent=fmt(mo);$('#mx').textContent='以年利率 3.9% 試算，實際以店內方案為準'};
- $('#dp').oninput=calc;
- $('#tm').onclick=e=>{const x=e.target.closest('button');if(!x)return;term=+x.dataset.t;$('#tm').querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===x));calc()};
- calc();
+ if(window.__RATES__){
+  const R=window.__RATES__,FEE=2000,LIM={local:[15000,150000],migrant:[15000,40000]};
+  let who='local';
+  const dpIn=$('#dpIn');
+  const minDp=w=>Math.max(0,b.price-LIM[w][1]);
+  const calc=()=>{
+   const dp=Math.max(0,Math.round(+dpIn.value||0)),raw=b.price-dp,[lo,hi]=LIM[who];
+   const A=Math.ceil(raw/1000)*1000;
+   const tb=$('#ptab'),amt=$('#amt');tb.innerHTML='';
+   if(raw<=0){amt.textContent='頭期款已付清全額，不需要分期。';}
+   else if(A<lo){amt.innerHTML='<span class="warn">分期金額最少 '+fmt(lo)+'，請降低頭期款。</span>';}
+   else if(A>hi){amt.innerHTML='<span class="warn">'+(who==='migrant'?'移工方案':'此方案')+'分期金額最高 '+fmt(hi)+'，頭期款至少要 '+fmt(b.price-hi)+'。</span>';}
+   else{
+    const row=R[who][String(A)];
+    amt.textContent='分期金額 '+fmt(A)+(A!==raw?'（依分期表以千元進位）':'');
+    tb.innerHTML='<thead><tr><th>期數</th><th>每月付</th><th>分期總額</th></tr></thead><tbody>'+Object.keys(row).map(Number).sort((x,y)=>x-y).map(t=>'<tr><td>'+t+' 期</td><td class="m">'+fmt(row[t])+'</td><td>'+fmt(row[t]*t)+'</td></tr>').join('')+'</tbody>';
+   }
+   $('#mx').innerHTML='簽約時另需<b>銀行設定費 '+fmt(FEE)+'</b>'+(raw>0?'，首次需準備：頭期款 '+fmt(dp)+' ＋ 設定費 '+fmt(FEE)+' ＝ <b>'+fmt(dp+FEE)+'</b>':'')+'。<br>'+(who==='migrant'?'移工專用分期方案，分期金額 15,000～40,000 元。':'適用台灣人及外籍學生，年滿 20 歲、有固定工作、無信用不良紀錄（未滿 20 歲需法定代理人書面同意）。')+'不含強制險及領牌費用。實際核准與月付以分期公司審核為準。';
+  };
+  const setWho=w=>{who=w;$('#who').querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.w===w));dpIn.value=minDp(w);calc()};
+  $('#who').onclick=e=>{const x=e.target.closest('button');if(x)setWho(x.dataset.w)};
+  dpIn.oninput=calc;
+  setWho('local');
+ }
  const bk=$('#dBook');if(bk)bk.onclick=()=>{closeDlg();$('#bModel').value=b.id;$('#book').scrollIntoView({behavior:'smooth'})};
  const ed=$('#dEdit');if(ed)ed.onclick=()=>{closeDlg();loadEdit(b)};
  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
