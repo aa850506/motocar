@@ -182,6 +182,8 @@ button{cursor:pointer}
 .bf input,.bf select,.bf textarea{width:100%;min-height:44px;border-radius:10px;border:1.5px solid #555;background:#222;color:#fff;padding:8px 12px;font-size:16px}
 .err{color:#ff8a80;font-size:13px;min-height:1em}
 .done{background:#fff;color:#111;border-radius:14px;padding:20px}
+.done p{color:#444}
+.line{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:10px;background:#06c755;color:#fff!important;font-weight:700;text-decoration:none;font-size:17px}
 .done pre{white-space:pre-wrap;background:#f2f0eb;border-radius:10px;padding:12px;font:15px/1.6 "Noto Sans TC",sans-serif}
 @media(max-width:760px){.book .wrap,.bf{grid-template-columns:1fr}}
 footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
@@ -246,6 +248,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const STATIC=window.__STOCK__||null;
+const SHOP_LINE='';/* 店家 LINE 官方帳號 ID，例如 '@123abcd' */
 const CATS=['速克達','檔車','重機','電動機車','汽車','其他'];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -438,7 +441,10 @@ $('#bf').onsubmit=e=>{
  if(!ok)return;
  const b=st.bikes.find(x=>x.id===v('bModel'));
  const txt=`姓名：${v('bName')}\n手機：${v('bPhone')}\n想看的車：${b?b.title+'（'+fmt(b.price)+'）':'來店再看'}\n日期：${v('bDate')} ${v('bTime')}${v('bNote')?'\n備註：'+v('bNote'):''}`;
- const box=$('#formBox');box.innerHTML='<div class="done"><h3 style="font-family:Noto Sans TC,sans-serif;margin-bottom:8px">預約資料已填好</h3><p>請把以下內容傳給車輛寶庫，我們確認後會和你聯絡。</p><pre></pre><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="cp">複製預約內容</button><button class="btn" id="again">重新填寫</button></div></div>';
+ const box=$('#formBox');const msg='【車輛寶庫 預約看車】\n'+txt;
+ const lineUrl=SHOP_LINE?'https://line.me/R/oaMessage/'+encodeURIComponent(SHOP_LINE)+'/?'+encodeURIComponent(msg):'';
+ box.innerHTML='<div class="done"><h3 style="font-family:Noto Sans TC,sans-serif;margin-bottom:8px">還差一步：用 LINE 傳給我們</h3><p>'+(lineUrl?'按下面的綠色按鈕會打開 LINE，訊息已經幫你填好，<b>按「傳送」</b>才算預約完成。':'請把以下內容傳給車輛寶庫，我們確認後會和你聯絡。')+'</p><pre></pre><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+(lineUrl?'<a class="line" id="ln">用 LINE 傳送預約</a>':'')+'<button class="btn" id="cp">複製預約內容</button><button class="btn" id="again">重新填寫</button></div></div>';
+ if(lineUrl){$('#ln').href=lineUrl;}
  box.querySelector('pre').textContent=txt;
  $('#cp').onclick=()=>navigator.clipboard?.writeText(txt).then(()=>$('#cp').textContent='已複製',()=>$('#cp').textContent='無法複製，請手動選取');
  $('#again').onclick=()=>location.reload();
