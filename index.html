@@ -269,7 +269,7 @@ function renderShop(){
  const cats=['全部',...CATS.filter(c=>st.bikes.some(b=>b.category===c))];
  $('#fCat').innerHTML=cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===st.cat}">${esc(c)}</button>`).join('');
  if(!st.loaded)return;
- const r=list(),on=st.bikes.filter(b=>b.status!=='已售出').length;
+ const r=list(),on=st.bikes.filter(b=>b.status==='在售').length;
  $('#count').textContent=st.bikes.length?`目前 ${on} 台在售${r.length!==st.bikes.length?`，符合條件 ${r.length} 台`:''}`:'';
  if(!st.bikes.length){$('#grid').innerHTML=`<div class="msg"><h3>車輛上架中</h3><p>${st.canEdit?'用上方的「AI 上架小幫手」丟照片，就能上架第一台車。':'新車輛很快就會上架，也歡迎直接來店看車。'}</p>${st.canEdit?'<button class="btn p" data-go-ai>開始上架</button>':''}</div>`;return}
  $('#grid').innerHTML=r.length?r.map(b=>`<article class="bay ${b.status==='已售出'?'sold':''}" data-id="${esc(b.id)}" tabindex="0">
