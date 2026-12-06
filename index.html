@@ -203,7 +203,7 @@ footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
    <div><label for="bDate">希望日期</label><input id="bDate" type="date"><div class="err" id="eDate"></div></div>
    <div><label for="bTime">時段</label><select id="bTime"><option>上午</option><option>下午</option><option>晚上</option></select></div>
    <div class="full"><label for="bNote">備註（選填）</label><textarea id="bNote" rows="2" placeholder="例如：想詢問舊車折抵、分期"></textarea></div>
-   <div class="full"><button class="btn p" type="submit" style="width:100%">送出預約</button></div>
+   <div class="full"><button class="btn p" type="submit" style="width:100%">下一步：用 LINE 送出預約</button></div>
   </form>
  </div>
 </div></section>
@@ -248,7 +248,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const STATIC=window.__STOCK__||null;
-const SHOP_LINE='';/* 店家 LINE 官方帳號 ID，例如 '@123abcd' */
+const SHOP_LINE='@381zscej';/* 店家 LINE 官方帳號 ID，例如 '@123abcd' */
 const CATS=['速克達','檔車','重機','電動機車','汽車','其他'];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
