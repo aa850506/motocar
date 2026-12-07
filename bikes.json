@@ -405,63 +405,6 @@
   }
  },
  {
-  "id": "519-hjk",
-  "title": "2010 山葉 YAMAHA 勁戰二代 125 白",
-  "brand": "山葉 YAMAHA",
-  "model": "勁戰二代 125",
-  "category": "速克達",
-  "condition": "二手",
-  "year": 2010,
-  "mileage": 4237,
-  "cc": "125 cc",
-  "color": "白色",
-  "price": 20000,
-  "status": "在售",
-  "desc": "2010 年山葉勁戰二代 125，里程表顯示 4,237 公里。經典勁戰車系，零件好找、維修方便，白色車身外觀整理得乾淨。兩萬元就能入手，適合學生或第一台車。",
-  "highlights": [
-   "兩萬元入手",
-   "經典勁戰車系，維修方便",
-   "白色車身，外觀乾淨"
-  ],
-  "photos": [
-   "photos/519-hjk/1.jpg",
-   "photos/519-hjk/2.jpg",
-   "photos/519-hjk/3.jpg",
-   "photos/519-hjk/4.jpg",
-   "photos/519-hjk/5.jpg",
-   "photos/519-hjk/6.jpg",
-   "photos/519-hjk/7.jpg",
-   "photos/519-hjk/8.jpg"
-  ],
-  "createdAt": 1796548913117,
-  "i18n": {
-   "en": {
-    "title": "2010 YAMAHA Cygnus-X Gen 2 125 White",
-    "brand": "YAMAHA",
-    "model": "Cygnus-X Gen 2 125",
-    "color": "white",
-    "desc": "2010 YAMAHA Cygnus-X Gen 2 125, odometer reads 4,237 km. The classic Cygnus series, with easy-to-find parts and simple repairs. The white body has been cleaned up nicely. Yours for about NT$20,000, a good fit for students or a first bike.",
-    "highlights": [
-     "About NT$20,000",
-     "Classic Cygnus, easy repairs",
-     "White body, clean condition"
-    ]
-   },
-   "vi": {
-    "title": "YAMAHA Cygnus-X đời 2 125 trắng 2010",
-    "brand": "YAMAHA",
-    "model": "Cygnus-X đời 2 125",
-    "color": "trắng",
-    "desc": "YAMAHA Cygnus-X đời 2 125 năm 2010, đồng hồ hiển thị 4.237 km. Dòng Cygnus kinh điển, phụ tùng dễ tìm, sửa chữa tiện. Thân xe trắng đã được làm sạch đẹp. Chỉ khoảng 20.000 Đài tệ, hợp cho sinh viên hoặc chiếc xe đầu tiên.",
-    "highlights": [
-     "Khoảng 20.000 Đài tệ",
-     "Dòng Cygnus kinh điển, dễ sửa chữa",
-     "Thân trắng, ngoại hình sạch đẹp"
-    ]
-   }
-  }
- },
- {
   "id": "nln-1715",
   "title": "2021 光陽 KYMCO MANY 125 NEW 白色",
   "brand": "光陽 KYMCO",
@@ -945,60 +888,6 @@
   }
  },
  {
-  "id": "nrs-2711",
-  "title": "2022 三陽 SYM Fiddle LT 115 白色",
-  "brand": "三陽 SYM",
-  "model": "Fiddle LT 115",
-  "category": "速克達",
-  "condition": "二手",
-  "year": 2022,
-  "mileage": 3022,
-  "cc": "115 cc",
-  "color": "白色",
-  "price": 45000,
-  "status": "已預訂",
-  "desc": "2022 年三陽 Fiddle LT 115，里程 3,022 公里。車身輕巧、座高親民，女生或新手都好上手，日常通勤代步很方便。白色車身，全車照片都在這裡，歡迎來店看車試乘。",
-  "highlights": [
-   "里程僅 3,022 公里",
-   "車身輕巧、座高親民"
-  ],
-  "photos": [
-   "photos/nrs-2711/1.jpg",
-   "photos/nrs-2711/2.jpg",
-   "photos/nrs-2711/3.jpg",
-   "photos/nrs-2711/4.jpg",
-   "photos/nrs-2711/5.jpg",
-   "photos/nrs-2711/6.jpg",
-   "photos/nrs-2711/7.jpg",
-   "photos/nrs-2711/8.jpg"
-  ],
-  "createdAt": 1796548733117,
-  "i18n": {
-   "en": {
-    "title": "2022 SYM Fiddle LT 115 White",
-    "brand": "SYM",
-    "model": "Fiddle LT 115",
-    "color": "white",
-    "desc": "2022 SYM Fiddle LT 115, 3,022 km. A light body and friendly seat height make it easy for women and new riders, and it is very handy for daily commuting. Colour: white. Every photo of the bike is here; you are welcome to visit the shop for a look and a test ride.",
-    "highlights": [
-     "Only 3,022 km",
-     "Light body, low seat"
-    ]
-   },
-   "vi": {
-    "title": "SYM Fiddle LT 115 trắng 2022",
-    "brand": "SYM",
-    "model": "Fiddle LT 115",
-    "color": "trắng",
-    "desc": "SYM Fiddle LT 115 năm 2022, đã đi 3.022 km. Thân xe nhẹ, yên thấp vừa tầm, nữ giới hay người mới tập đều dễ điều khiển, đi làm đi học hằng ngày rất tiện. Màu trắng. Toàn bộ ảnh xe đều ở đây, mời bạn đến cửa hàng xem xe và chạy thử.",
-    "highlights": [
-     "Chỉ đi 3.022 km",
-     "Thân nhẹ, yên thấp"
-    ]
-   }
-  }
- },
- {
   "id": "nlr-7512",
   "title": "2021 台鈴 SUZUKI Swish 125 黑紅",
   "brand": "台鈴 SUZUKI",
@@ -1417,60 +1306,6 @@
     "desc": "KYMCO X-sense 125 năm 2016, đã đi 28.569 km. Kiểu dáng thể thao, động cơ mạnh mẽ, hợp cả đi làm ngày thường lẫn đi chơi cuối tuần. Màu trắng. Toàn bộ ảnh xe đều ở đây, mời bạn đến cửa hàng xem xe và chạy thử.",
     "highlights": [
      "Kiểu dáng thể thao"
-    ]
-   }
-  }
- },
- {
-  "id": "mfz-2185",
-  "title": "2016 光陽 KYMCO CUE 125 白色",
-  "brand": "光陽 KYMCO",
-  "model": "CUE 125",
-  "category": "速克達",
-  "condition": "二手",
-  "year": 2016,
-  "mileage": 37386,
-  "cc": "125 cc",
-  "color": "白色",
-  "price": 24000,
-  "status": "已預訂",
-  "desc": "2016 年光陽 CUE 125，里程 37,386 公里。車身輕巧、座高親民，女生或新手都好上手，日常通勤代步很方便。白色車身，全車照片都在這裡，歡迎來店看車試乘。",
-  "highlights": [
-   "車身輕巧、座高親民",
-   "入門價好入手"
-  ],
-  "photos": [
-   "photos/mfz-2185/1.jpg",
-   "photos/mfz-2185/2.jpg",
-   "photos/mfz-2185/3.jpg",
-   "photos/mfz-2185/4.jpg",
-   "photos/mfz-2185/5.jpg",
-   "photos/mfz-2185/6.jpg",
-   "photos/mfz-2185/7.jpg",
-   "photos/mfz-2185/8.jpg"
-  ],
-  "createdAt": 1796548193117,
-  "i18n": {
-   "en": {
-    "title": "2016 KYMCO CUE 125 White",
-    "brand": "KYMCO",
-    "model": "CUE 125",
-    "color": "white",
-    "desc": "2016 KYMCO CUE 125, 37,386 km. A light body and friendly seat height make it easy for women and new riders, and it is very handy for daily commuting. Colour: white. Every photo of the bike is here; you are welcome to visit the shop for a look and a test ride.",
-    "highlights": [
-     "Light body, low seat",
-     "Entry-level price"
-    ]
-   },
-   "vi": {
-    "title": "KYMCO CUE 125 trắng 2016",
-    "brand": "KYMCO",
-    "model": "CUE 125",
-    "color": "trắng",
-    "desc": "KYMCO CUE 125 năm 2016, đã đi 37.386 km. Thân xe nhẹ, yên thấp vừa tầm, nữ giới hay người mới tập đều dễ điều khiển, đi làm đi học hằng ngày rất tiện. Màu trắng. Toàn bộ ảnh xe đều ở đây, mời bạn đến cửa hàng xem xe và chạy thử.",
-    "highlights": [
-     "Thân nhẹ, yên thấp",
-     "Giá dễ mua"
     ]
    }
   }
