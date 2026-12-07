@@ -2548,5 +2548,62 @@
     ]
    }
   }
+ },
+ {
+  "id": "513-cwj",
+  "title": "2008 山葉 YAMAHA CUXI 100 白色",
+  "brand": "山葉 YAMAHA",
+  "model": "CUXI 100",
+  "category": "速克達",
+  "condition": "二手",
+  "year": 2008,
+  "mileage": 41533,
+  "cc": "100 cc",
+  "color": "白色",
+  "price": 20000,
+  "status": "在售",
+  "desc": "2008 年山葉 CUXI 100，里程 41,533 公里。車身輕巧、座高親民，女生或新手都好上手，日常通勤代步很方便。白色車身，全車照片都在這裡，歡迎來店看車試乘。",
+  "highlights": [
+   "車身輕巧、座高親民",
+   "預算友善",
+   "入門代步首選"
+  ],
+  "photos": [
+   "photos/513-cwj/1.jpg",
+   "photos/513-cwj/2.jpg",
+   "photos/513-cwj/3.jpg",
+   "photos/513-cwj/4.jpg",
+   "photos/513-cwj/5.jpg",
+   "photos/513-cwj/6.jpg",
+   "photos/513-cwj/7.jpg",
+   "photos/513-cwj/8.jpg"
+  ],
+  "createdAt": 1796546753117,
+  "i18n": {
+   "en": {
+    "title": "2008 YAMAHA CUXI 100 White",
+    "brand": "YAMAHA",
+    "model": "CUXI 100",
+    "color": "white",
+    "desc": "2008 YAMAHA CUXI 100, 41,533 km. A light body and friendly seat height make it easy for women and new riders, and it is very handy for daily commuting. Colour: white. Every photo of the bike is here; you are welcome to visit the shop for a look and a test ride.",
+    "highlights": [
+     "Light body, low seat",
+     "Budget friendly",
+     "Top entry-level pick"
+    ]
+   },
+   "vi": {
+    "title": "YAMAHA CUXI 100 trắng 2008",
+    "brand": "YAMAHA",
+    "model": "CUXI 100",
+    "color": "trắng",
+    "desc": "YAMAHA CUXI 100 năm 2008, đã đi 41.533 km. Thân xe nhẹ, yên thấp vừa tầm, nữ giới hay người mới tập đều dễ điều khiển, đi làm đi học hằng ngày rất tiện. Màu trắng. Toàn bộ ảnh xe đều ở đây, mời bạn đến cửa hàng xem xe và chạy thử.",
+    "highlights": [
+     "Thân nhẹ, yên thấp",
+     "Giá vừa túi tiền",
+     "Lựa chọn hàng đầu cho người mới"
+    ]
+   }
+  }
  }
 ]
