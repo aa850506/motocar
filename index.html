@@ -317,8 +317,8 @@ let cur_b=null;
 
 /* ---------- 客人看的車輛清單 ---------- */
 function list(){
- const q=st.q.toLowerCase();
- let r=st.bikes.filter(b=>(st.cat==='全部'||b.category===st.cat)&&(!st.max||b.price<=st.max)&&(!q||[b.title,b.brand,b.model,...['en','vi'].map(l=>b.i18n?.[l]?.title||'')].join(' ').toLowerCase().includes(q)));
+ const q=st.q.toLowerCase().replace(/\s+/g,'');
+ let r=st.bikes.filter(b=>(st.cat==='全部'||b.category===st.cat)&&(!st.max||b.price<=st.max)&&(!q||[b.title,b.brand,b.model,...(b.tags||[]),...['en','vi'].map(l=>b.i18n?.[l]?.title||'')].join(' ').toLowerCase().replace(/\s+/g,'').includes(q)));
  const f={new:(a,b)=>(b.createdAt||0)-(a.createdAt||0),pa:(a,b)=>a.price-b.price,pd:(a,b)=>b.price-a.price,yr:(a,b)=>(b.year||0)-(a.year||0),km:(a,b)=>(a.mileage??1e9)-(b.mileage??1e9)}[st.sort];
  r.sort(f);
  return r.sort((a,b)=>(a.status==='已售出')-(b.status==='已售出'));
