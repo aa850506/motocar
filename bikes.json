@@ -990,60 +990,6 @@
   }
  },
  {
-  "id": "655-qde",
-  "title": "2007 光陽 KYMCO Cherry 50 銀白",
-  "brand": "光陽 KYMCO",
-  "model": "Cherry 50",
-  "category": "速克達",
-  "condition": "二手",
-  "year": 2007,
-  "mileage": 16755,
-  "cc": "50 cc",
-  "color": "銀白",
-  "price": 22000,
-  "status": "在售",
-  "desc": "2007 年光陽 Cherry 50，里程 16,755 公里。車身輕巧、座高親民，女生或新手都好上手，日常通勤代步很方便。銀白車身，全車照片都在這裡，歡迎來店看車試乘。",
-  "highlights": [
-   "車身輕巧、座高親民",
-   "入門價好入手"
-  ],
-  "photos": [
-   "photos/655-qde/1.jpg",
-   "photos/655-qde/2.jpg",
-   "photos/655-qde/3.jpg",
-   "photos/655-qde/4.jpg",
-   "photos/655-qde/5.jpg",
-   "photos/655-qde/6.jpg",
-   "photos/655-qde/7.jpg",
-   "photos/655-qde/8.jpg"
-  ],
-  "createdAt": 1796548553117,
-  "i18n": {
-   "en": {
-    "title": "2007 KYMCO Cherry 50 Silver White",
-    "brand": "KYMCO",
-    "model": "Cherry 50",
-    "color": "silver white",
-    "desc": "2007 KYMCO Cherry 50, 16,755 km. A light body and friendly seat height make it easy for women and new riders, and it is very handy for daily commuting. Colour: silver white. Every photo of the bike is here; you are welcome to visit the shop for a look and a test ride.",
-    "highlights": [
-     "Light body, low seat",
-     "Entry-level price"
-    ]
-   },
-   "vi": {
-    "title": "KYMCO Cherry 50 trắng bạc 2007",
-    "brand": "KYMCO",
-    "model": "Cherry 50",
-    "color": "trắng bạc",
-    "desc": "KYMCO Cherry 50 năm 2007, đã đi 16.755 km. Thân xe nhẹ, yên thấp vừa tầm, nữ giới hay người mới tập đều dễ điều khiển, đi làm đi học hằng ngày rất tiện. Màu trắng bạc. Toàn bộ ảnh xe đều ở đây, mời bạn đến cửa hàng xem xe và chạy thử.",
-    "highlights": [
-     "Thân nhẹ, yên thấp",
-     "Giá dễ mua"
-    ]
-   }
-  }
- },
- {
   "id": "mzu-2512",
   "title": "2019 光陽 KYMCO MANY 110 白色",
   "brand": "光陽 KYMCO",
@@ -1638,57 +1584,6 @@
      "Phanh chống bó cứng ABS",
      "Chỉ đi 2.044 km",
      "Thân nhẹ, yên thấp"
-    ]
-   }
-  }
- },
- {
-  "id": "nja-7631",
-  "title": "2021 光陽 KYMCO Racing S 150 白黑",
-  "brand": "光陽 KYMCO",
-  "model": "Racing S 150",
-  "category": "速克達",
-  "condition": "二手",
-  "year": 2021,
-  "mileage": 10423,
-  "cc": "150 cc",
-  "color": "白黑",
-  "price": 42000,
-  "status": "在售",
-  "desc": "2021 年光陽 Racing S 150，里程 10,423 公里。運動化外型、動力表現好，平日通勤、假日出遊都適合。白黑車身，全車照片都在這裡，歡迎來店看車試乘。",
-  "highlights": [
-   "運動化外型"
-  ],
-  "photos": [
-   "photos/nja-7631/1.jpg",
-   "photos/nja-7631/2.jpg",
-   "photos/nja-7631/3.jpg",
-   "photos/nja-7631/4.jpg",
-   "photos/nja-7631/5.jpg",
-   "photos/nja-7631/6.jpg",
-   "photos/nja-7631/7.jpg",
-   "photos/nja-7631/8.jpg"
-  ],
-  "createdAt": 1796547773117,
-  "i18n": {
-   "en": {
-    "title": "2021 KYMCO Racing S 150 White & Black",
-    "brand": "KYMCO",
-    "model": "Racing S 150",
-    "color": "white & black",
-    "desc": "2021 KYMCO Racing S 150, 10,423 km. Sporty styling and strong performance, great for weekday commutes and weekend rides. Colour: white & black. Every photo of the bike is here; you are welcome to visit the shop for a look and a test ride.",
-    "highlights": [
-     "Sporty styling"
-    ]
-   },
-   "vi": {
-    "title": "KYMCO Racing S 150 trắng đen 2021",
-    "brand": "KYMCO",
-    "model": "Racing S 150",
-    "color": "trắng đen",
-    "desc": "KYMCO Racing S 150 năm 2021, đã đi 10.423 km. Kiểu dáng thể thao, động cơ mạnh mẽ, hợp cả đi làm ngày thường lẫn đi chơi cuối tuần. Màu trắng đen. Toàn bộ ảnh xe đều ở đây, mời bạn đến cửa hàng xem xe và chạy thử.",
-    "highlights": [
-     "Kiểu dáng thể thao"
     ]
    }
   }
