@@ -1,5 +1,385 @@
 [
  {
+  "id": "nqr-3578",
+  "title": "2023 光陽 KYMCO KRV 180 TCS 皮帶版 銀灰黑",
+  "brand": "光陽 KYMCO",
+  "model": "KRV 180 TCS 皮帶版",
+  "category": "速克達",
+  "condition": "二手",
+  "year": 2023,
+  "mileage": 18498,
+  "cc": "175 cc",
+  "color": "銀灰黑",
+  "price": 62000,
+  "status": "在售",
+  "desc": "2023 年 5 月出廠的光陽 KRV 180 TCS 皮帶版，里程 18,498 公里。跑旅造型大氣，TCS 循跡控制讓濕滑路面更穩，皮帶傳動保養省事。想要一台通勤、長途都能扛的大速克達，這台很值得來看。",
+  "highlights": [
+   "2023 年出廠，里程不到 2 萬",
+   "TCS 循跡控制系統",
+   "皮帶版，保養省事",
+   "跑旅造型，長途也舒服"
+  ],
+  "photos": [
+   "photos/nqr-3578/1.jpg",
+   "photos/nqr-3578/2.jpg",
+   "photos/nqr-3578/3.jpg",
+   "photos/nqr-3578/4.jpg",
+   "photos/nqr-3578/5.jpg",
+   "photos/nqr-3578/6.jpg",
+   "photos/nqr-3578/7.jpg",
+   "photos/nqr-3578/8.jpg"
+  ],
+  "createdAt": 1796836017447,
+  "i18n": {
+   "en": {
+    "title": "2023 KYMCO KRV 180 TCS Belt Version Silver/Grey",
+    "brand": "KYMCO",
+    "model": "KRV 180 TCS (belt)",
+    "color": "silver grey & black",
+    "desc": "KYMCO KRV 180 TCS belt version built in May 2023, 18,498 km. Touring-style scooter with traction control for slippery roads and low-maintenance belt drive. A great pick if you want one bike for both commuting and longer rides.",
+    "highlights": [
+     "Built 2023, under 20,000 km",
+     "TCS traction control",
+     "Belt drive, easy upkeep",
+     "Touring style, comfy on long rides"
+    ]
+   },
+   "vi": {
+    "title": "KYMCO KRV 180 TCS bản dây curoa xám bạc 2023",
+    "brand": "KYMCO",
+    "model": "KRV 180 TCS (dây curoa)",
+    "color": "xám bạc phối đen",
+    "desc": "KYMCO KRV 180 TCS bản dây curoa sản xuất tháng 5/2023, đã đi 18.498 km. Dáng xe touring bề thế, hệ thống kiểm soát lực kéo TCS giúp chạy đường trơn an tâm hơn, truyền động dây curoa dễ bảo dưỡng. Muốn một chiếc vừa đi làm vừa đi xa thì rất đáng xem.",
+    "highlights": [
+     "Sản xuất 2023, chưa tới 2 vạn km",
+     "Kiểm soát lực kéo TCS",
+     "Bản dây curoa, dễ bảo dưỡng",
+     "Dáng touring, đi xa thoải mái"
+    ]
+   }
+  },
+  "tags": [
+   "KRV",
+   "KRV180"
+  ]
+ },
+ {
+  "id": "mtk-6538",
+  "title": "2018 光陽 KYMCO 雷霆S 150 黑",
+  "brand": "光陽 KYMCO",
+  "model": "雷霆S 150",
+  "category": "速克達",
+  "condition": "二手",
+  "year": 2018,
+  "mileage": 29561,
+  "cc": "150 cc",
+  "color": "黑色",
+  "price": 38000,
+  "status": "在售",
+  "desc": "2018 年光陽雷霆S 150（Racing S），里程 29,561 公里。150cc 動力上高架、跑郊區都游刃有餘，黑色車身低調耐看，運動化外型很有個性。想要預算內的白牌 150，這台很划算。",
+  "highlights": [
+   "150cc 動力充足",
+   "黑色車身，運動外型",
+   "預算內的白牌 150"
+  ],
+  "photos": [
+   "photos/mtk-6538/1.jpg",
+   "photos/mtk-6538/2.jpg",
+   "photos/mtk-6538/3.jpg",
+   "photos/mtk-6538/4.jpg",
+   "photos/mtk-6538/5.jpg",
+   "photos/mtk-6538/6.jpg",
+   "photos/mtk-6538/7.jpg",
+   "photos/mtk-6538/8.jpg"
+  ],
+  "createdAt": 1796835957447,
+  "i18n": {
+   "en": {
+    "title": "2018 KYMCO Racing S 150 Black",
+    "brand": "KYMCO",
+    "model": "Racing S 150",
+    "color": "black",
+    "desc": "2018 KYMCO Racing S 150, 29,561 km. The 150cc engine handles expressways and suburban roads with ease; the black body is understated with a sporty shape. A good-value 150cc scooter.",
+    "highlights": [
+     "Strong 150cc engine",
+     "Black body, sporty look",
+     "Affordable 150cc"
+    ]
+   },
+   "vi": {
+    "title": "KYMCO Racing S 150 đen 2018",
+    "brand": "KYMCO",
+    "model": "Racing S 150",
+    "color": "đen",
+    "desc": "KYMCO Racing S 150 năm 2018, đã đi 29.561 km. Động cơ 150cc lên cầu cạn, chạy ngoại ô đều thoải mái, thân đen kín đáo, dáng thể thao cá tính. Muốn xe 150cc giá hợp lý thì chiếc này rất đáng.",
+    "highlights": [
+     "Động cơ 150cc mạnh",
+     "Thân đen, dáng thể thao",
+     "Xe 150cc giá tốt"
+    ]
+   }
+  },
+  "tags": [
+   "雷霆S",
+   "雷霆",
+   "Racing",
+   "RCS",
+   "RacingS"
+  ]
+ },
+ {
+  "id": "mtb-5521",
+  "title": "2018 山葉 YAMAHA 勁戰五代 125 ABS 白",
+  "brand": "山葉 YAMAHA",
+  "model": "勁戰五代 125 ABS",
+  "category": "速克達",
+  "condition": "二手",
+  "year": 2018,
+  "mileage": 20651,
+  "cc": "125 cc",
+  "color": "白色",
+  "price": 45000,
+  "status": "在售",
+  "desc": "2018 年山葉勁戰五代 125 ABS，里程 20,651 公里。白色車身配黑色飾板，清爽又有運動感；ABS 防鎖死煞車讓雨天、急煞更安心。人氣車款勁戰五代，通勤、出遊都好用，歡迎來店看車試乘。",
+  "highlights": [
+   "ABS 防鎖死煞車",
+   "白色車身，運動外型",
+   "人氣車款勁戰五代",
+   "里程約 2 萬公里"
+  ],
+  "photos": [
+   "photos/mtb-5521/1.jpg",
+   "photos/mtb-5521/2.jpg",
+   "photos/mtb-5521/3.jpg",
+   "photos/mtb-5521/4.jpg",
+   "photos/mtb-5521/5.jpg",
+   "photos/mtb-5521/6.jpg",
+   "photos/mtb-5521/7.jpg",
+   "photos/mtb-5521/8.jpg"
+  ],
+  "createdAt": 1796835897447,
+  "i18n": {
+   "en": {
+    "title": "2018 YAMAHA Cygnus-X Gen 5 125 ABS White",
+    "brand": "YAMAHA",
+    "model": "Cygnus-X Gen 5 125 ABS",
+    "color": "white",
+    "desc": "2018 YAMAHA Cygnus-X Gen 5 125 ABS, 20,651 km. White body with black trim looks clean and sporty; ABS brakes add confidence in the rain and in hard stops. A popular model for commuting and weekend rides.",
+    "highlights": [
+     "ABS anti-lock brakes",
+     "White, sporty look",
+     "Popular Cygnus-X Gen 5",
+     "About 20,000 km"
+    ]
+   },
+   "vi": {
+    "title": "YAMAHA Cygnus-X đời 5 125 ABS trắng 2018",
+    "brand": "YAMAHA",
+    "model": "Cygnus-X đời 5 125 ABS",
+    "color": "trắng",
+    "desc": "YAMAHA Cygnus-X đời 5 125 ABS năm 2018, đã đi 20.651 km. Thân trắng phối ốp đen vừa gọn gàng vừa thể thao; phanh ABS giúp yên tâm khi trời mưa hay phanh gấp. Mẫu xe được ưa chuộng, đi làm hay đi chơi đều tiện.",
+    "highlights": [
+     "Phanh chống bó cứng ABS",
+     "Thân trắng, dáng thể thao",
+     "Cygnus-X đời 5 được ưa chuộng",
+     "Khoảng 2 vạn km"
+    ]
+   }
+  },
+  "tags": [
+   "勁戰5",
+   "五代戰",
+   "勁戰"
+  ]
+ },
+ {
+  "id": "703-dyy",
+  "title": "2008 山葉 YAMAHA CUXI 100 化油版 紅",
+  "brand": "山葉 YAMAHA",
+  "model": "CUXI 100 化油版",
+  "category": "速克達",
+  "condition": "二手",
+  "year": 2008,
+  "mileage": 47981,
+  "cc": "100 cc",
+  "color": "紅色",
+  "price": 18000,
+  "status": "在售",
+  "desc": "2008 年山葉 CUXI 100 化油版，里程 47,981 公里。車身輕巧、座高親民，女生或新手都好上手，日常通勤代步很方便。亮眼紅色車身，價格親民，是入門代步的好選擇，歡迎來店看車試乘。",
+  "highlights": [
+   "車身輕巧、座高親民",
+   "亮紅色車身",
+   "預算友善，入門代步首選"
+  ],
+  "photos": [
+   "photos/703-dyy/1.jpg",
+   "photos/703-dyy/2.jpg",
+   "photos/703-dyy/3.jpg",
+   "photos/703-dyy/4.jpg",
+   "photos/703-dyy/5.jpg",
+   "photos/703-dyy/6.jpg",
+   "photos/703-dyy/7.jpg",
+   "photos/703-dyy/8.jpg"
+  ],
+  "createdAt": 1796835837447,
+  "i18n": {
+   "en": {
+    "title": "2008 YAMAHA CUXI 100 Carburettor Red",
+    "brand": "YAMAHA",
+    "model": "CUXI 100 (carburettor)",
+    "color": "red",
+    "desc": "2008 YAMAHA CUXI 100 carburettor version, 47,981 km. A light body and friendly seat height make it easy for women and new riders, and it is very handy for daily commuting. Bright red, budget friendly.",
+    "highlights": [
+     "Light body, low seat",
+     "Bright red",
+     "Budget-friendly starter bike"
+    ]
+   },
+   "vi": {
+    "title": "YAMAHA CUXI 100 bản chế hòa khí đỏ 2008",
+    "brand": "YAMAHA",
+    "model": "CUXI 100 (chế hòa khí)",
+    "color": "đỏ",
+    "desc": "YAMAHA CUXI 100 bản chế hòa khí năm 2008, đã đi 47.981 km. Thân xe nhẹ, yên thấp vừa tầm, nữ giới hay người mới tập đều dễ điều khiển, đi làm đi học hằng ngày rất tiện. Màu đỏ nổi bật, giá dễ mua.",
+    "highlights": [
+     "Thân nhẹ, yên thấp",
+     "Màu đỏ nổi bật",
+     "Giá rẻ, hợp người mới"
+    ]
+   }
+  },
+  "tags": [
+   "QC",
+   "Q比",
+   "QC100"
+  ]
+ },
+ {
+  "id": "mwv-7652",
+  "title": "2018 山葉 YAMAHA 勁戰五代 125 ABS 消光黑",
+  "brand": "山葉 YAMAHA",
+  "model": "勁戰五代 125 ABS",
+  "category": "速克達",
+  "condition": "二手",
+  "year": 2018,
+  "mileage": 30787,
+  "cc": "125 cc",
+  "color": "消光黑",
+  "price": 45000,
+  "status": "在售",
+  "desc": "2018 年山葉勁戰五代 125 ABS，里程 30,787 公里。消光黑車身低調帥氣，運動外型很有型；ABS 防鎖死煞車讓雨天、急煞更安心。人氣車款勁戰五代，想要一台好騎又帥氣的通勤車，這台很值得來看。",
+  "highlights": [
+   "ABS 防鎖死煞車",
+   "消光黑車身，運動外型",
+   "人氣車款勁戰五代"
+  ],
+  "photos": [
+   "photos/mwv-7652/1.jpg",
+   "photos/mwv-7652/2.jpg",
+   "photos/mwv-7652/3.jpg",
+   "photos/mwv-7652/4.jpg",
+   "photos/mwv-7652/5.jpg",
+   "photos/mwv-7652/6.jpg",
+   "photos/mwv-7652/7.jpg",
+   "photos/mwv-7652/8.jpg"
+  ],
+  "createdAt": 1796835777447,
+  "i18n": {
+   "en": {
+    "title": "2018 YAMAHA Cygnus-X Gen 5 125 ABS Matte Black",
+    "brand": "YAMAHA",
+    "model": "Cygnus-X Gen 5 125 ABS",
+    "color": "matte black",
+    "desc": "2018 YAMAHA Cygnus-X Gen 5 125 ABS, 30,787 km. Matte black body, understated and sporty; ABS brakes add confidence in the rain and in hard stops. If you want a good-looking commuter that rides well, this one is worth a visit.",
+    "highlights": [
+     "ABS anti-lock brakes",
+     "Matte black, sporty look",
+     "Popular Cygnus-X Gen 5"
+    ]
+   },
+   "vi": {
+    "title": "YAMAHA Cygnus-X đời 5 125 ABS đen nhám 2018",
+    "brand": "YAMAHA",
+    "model": "Cygnus-X đời 5 125 ABS",
+    "color": "đen nhám",
+    "desc": "YAMAHA Cygnus-X đời 5 125 ABS năm 2018, đã đi 30.787 km. Thân đen nhám kín đáo mà ngầu, dáng thể thao; phanh ABS giúp yên tâm khi trời mưa hay phanh gấp. Muốn một chiếc xe đi làm vừa dễ chạy vừa đẹp thì chiếc này rất đáng xem.",
+    "highlights": [
+     "Phanh chống bó cứng ABS",
+     "Đen nhám, dáng thể thao",
+     "Cygnus-X đời 5 được ưa chuộng"
+    ]
+   }
+  },
+  "tags": [
+   "勁戰5",
+   "五代戰",
+   "勁戰"
+  ]
+ },
+ {
+  "id": "ncx-8982",
+  "title": "2020 三陽 SYM Fiddle 125 ABS 黑玫瑰金",
+  "brand": "三陽 SYM",
+  "model": "Fiddle 125 ABS",
+  "category": "速克達",
+  "condition": "二手",
+  "year": 2020,
+  "mileage": 14314,
+  "cc": "125 cc",
+  "color": "黑玫瑰金",
+  "price": 46000,
+  "status": "在售",
+  "desc": "2020 年三陽 Fiddle 125 ABS，里程只有 14,314 公里。復古圓潤的外型配黑色車身與玫瑰金點綴，質感很好；ABS 防鎖死煞車騎起來更安心，車身輕巧好上手，通勤代步很合適。",
+  "highlights": [
+   "里程僅 1 萬 4 千公里",
+   "ABS 防鎖死煞車",
+   "復古造型，黑色配玫瑰金",
+   "車身輕巧好操控"
+  ],
+  "photos": [
+   "photos/ncx-8982/1.jpg",
+   "photos/ncx-8982/2.jpg",
+   "photos/ncx-8982/3.jpg",
+   "photos/ncx-8982/4.jpg",
+   "photos/ncx-8982/5.jpg",
+   "photos/ncx-8982/6.jpg",
+   "photos/ncx-8982/7.jpg",
+   "photos/ncx-8982/8.jpg"
+  ],
+  "createdAt": 1796835717447,
+  "i18n": {
+   "en": {
+    "title": "2020 SYM Fiddle 125 ABS Black & Rose Gold",
+    "brand": "SYM",
+    "model": "Fiddle 125 ABS",
+    "color": "black & rose gold",
+    "desc": "2020 SYM Fiddle 125 ABS with only 14,314 km. Rounded retro look in black with rose-gold accents; ABS brakes for extra confidence. Light and easy to ride, ideal for commuting.",
+    "highlights": [
+     "Only 14,000 km",
+     "ABS anti-lock brakes",
+     "Retro styling, black & rose gold",
+     "Light and easy to handle"
+    ]
+   },
+   "vi": {
+    "title": "SYM Fiddle 125 ABS đen vàng hồng 2020",
+    "brand": "SYM",
+    "model": "Fiddle 125 ABS",
+    "color": "đen phối vàng hồng",
+    "desc": "SYM Fiddle 125 ABS năm 2020, mới đi 14.314 km. Kiểu dáng cổ điển tròn trịa, thân đen điểm vàng hồng rất sang; phanh ABS chạy yên tâm hơn. Xe nhẹ, dễ chạy, rất hợp để đi làm.",
+    "highlights": [
+     "Chỉ đi 1 vạn 4 km",
+     "Phanh chống bó cứng ABS",
+     "Kiểu cổ điển, đen phối vàng hồng",
+     "Xe nhẹ, dễ điều khiển"
+    ]
+   }
+  },
+  "tags": [
+   "Fiddle"
+  ]
+ },
+ {
   "id": "sym-drg-2021",
   "title": "2021 三陽 SYM DRG BT 158 ABS 白",
   "brand": "三陽 SYM",
