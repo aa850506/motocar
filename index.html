@@ -608,5 +608,54 @@ applyLang();renderShop();
 })();
 }
 </script>
+
+<style>
+.ask{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:"Noto Sans TC",sans-serif}
+.askBtn{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 16px 6px 8px;border:0;border-radius:999px;background:#06c755;color:#fff;font-weight:900;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
+.askBtn .faces{display:flex}
+.askBtn .faces img{width:30px;height:30px;border-radius:50%;border:2px solid #06c755;object-fit:cover;margin-left:-10px;background:#fff}
+.askBtn .faces img:first-child{margin-left:0}
+.askP{width:min(300px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.4);padding:14px;max-height:70vh;overflow:auto}
+.askP[hidden]{display:none}
+.askP h3{font-size:17px;font-weight:900;margin:0 0 2px}
+.askP p{color:var(--mute);font-size:13px;margin:0 0 10px}
+.askP ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.askP a{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}
+.askP a:hover,.askP a:focus-visible{border-color:#06c755}
+.askP a img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.askP a b{font-size:17px;flex:1}
+.askP a span{background:#06c755;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.askX{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}
+.askP{position:relative}
+@media(max-width:520px){.askBtn .lbl{font-size:15px}}
+</style>
+<div class="ask" id="ask">
+ <div class="askP" id="askP" hidden role="dialog" aria-labelledby="askH">
+  <button class="askX" id="askX" type="button" aria-label="關閉">✕</button>
+  <h3 id="askH"></h3><p id="askD"></p><ul id="askL"></ul>
+ </div>
+ <button class="askBtn" id="askB" type="button" aria-expanded="false" aria-controls="askP"><span class="faces"><img src="photos/staff/1.jpg" alt=""><img src="photos/staff/2.jpg" alt=""><img src="photos/staff/3.jpg" alt=""></span><span class="lbl" id="askLbl">直接問現場人員</span></button>
+</div>
+<script>
+(()=>{
+ const STAFF=[['17','photos/staff/1.jpg'],['阿盛','photos/staff/2.jpg'],['師傅','photos/staff/3.jpg'],['阿君','photos/staff/4.jpg'],['阿本','photos/staff/5.jpg']];
+ const TX={zh:{btn:'直接問現場人員',h:'想問誰？',d:'選一位業務，用 LINE 直接問，現場人員馬上回覆。',go:'LINE 問他',msg:(n,b)=>'你好，我想找 '+n+' 詢問'+(b?'這台車：'+b:'車子')},
+  en:{btn:'Ask our staff',h:'Who would you like to ask?',d:'Pick a salesperson and message them on LINE; staff in the shop will reply.',go:'Ask on LINE',msg:(n,b)=>'Hi, I would like to ask '+n+' about '+(b?'this bike: '+b:'a bike')},
+  vi:{btn:'Hỏi nhân viên',h:'Bạn muốn hỏi ai?',d:'Chọn một nhân viên và nhắn qua LINE, nhân viên tại cửa hàng sẽ trả lời ngay.',go:'Hỏi qua LINE',msg:(n,b)=>'Xin chào, tôi muốn hỏi '+n+' về '+(b?'chiếc xe này: '+b:'xe')}};
+ const g=id=>document.getElementById(id);
+ const lang=()=>{const l=(document.documentElement.lang||'zh').slice(0,2);return TX[l]?l:'zh'};
+ const bikeNow=()=>'';
+ function draw(){const T=TX[lang()];g('askLbl').textContent=T.btn;g('askH').textContent=T.h;g('askD').textContent=T.d;
+  const b=bikeNow();
+  g('askL').innerHTML=STAFF.map(([n,img])=>{const u='https://line.me/R/oaMessage/'+encodeURIComponent('@381zscej')+'/?'+encodeURIComponent(T.msg(n,b));
+   return '<li><a href="'+u+'" target="_blank" rel="noopener"><img src="'+img+'" alt="" loading="lazy"><b>'+n+'</b><span>'+T.go+'</span></a></li>'}).join('')}
+ const open=v=>{g('askP').hidden=!v;g('askB').setAttribute('aria-expanded',v);if(v)draw()};
+ g('askB').onclick=()=>open(g('askP').hidden);
+ g('askX').onclick=()=>open(false);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+ document.getElementById('lang')?.addEventListener('click',()=>setTimeout(draw,0));
+ draw();
+})();
+</script>
 </body>
 </html>
