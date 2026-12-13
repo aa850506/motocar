@@ -12,6 +12,10 @@
 
 `aiche/config.js` 還沒填的時候，網站是「示範模式」：畫面都能操作，但用的是假資料。照下面步驟做完就變成正式版。
 
+> **目前狀態（內部測試版）**：已接上免費的 Supabase（第 1～4 步完成），登入用 Email 登入連結。`config.js` 裡 `aiEnabled: false`，AI 估車先顯示範例結果；`google: false`，Google 登入按鈕先隱藏。要正式估價時做第 5 步，再把 `aiEnabled` 改成 `true`；開好 Google 登入後把 `google` 改成 `true`。
+>
+> 免費方案注意：Supabase 內建寄信每小時只能寄少量登入信；專案一週沒人使用會自動暫停，到 Supabase 後台按 Resume 就會恢復。
+
 ---
 
 ## 第 1 步：建立 Supabase 專案
