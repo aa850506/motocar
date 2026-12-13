@@ -36,7 +36,9 @@ print(f"{len(bikes)} bikes, {len(img)} photos, {len(sold)} sold")
 
 # deal photos (成交照): photos/deals/*.jpg, newest file name first
 deals = sorted((p.relative_to(root).as_posix() for p in (root / "photos" / "deals").glob("*.jpg")), reverse=True)
-(root / "deals.js").write_text("window.__DEALS__=" + json.dumps(deals) + ";\n", encoding="utf-8")
+cnt = root / "photos" / "deals" / "count.txt"  # 成交台數（從 115 銷售表算，往下取整）
+n = int(cnt.read_text().strip()) if cnt.exists() else 0
+(root / "deals.js").write_text("window.__DEALS__=" + json.dumps(deals) + ";window.__DEALS_N__=" + str(n) + ";\n", encoding="utf-8")
 print(f"{len(deals)} deal photos")
 
 # cache-busting: point index.html at the current version of bikes.js / rates.js
