@@ -1,0 +1,167 @@
+[
+ {
+  "id": "mtk-6538",
+  "title": "2018 光陽 KYMCO 雷霆S 150 黑",
+  "year": 2018,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/mtk-6538.jpg",
+  "i18n": {
+   "en": {
+    "title": "2018 KYMCO Racing S 150 Black"
+   },
+   "vi": {
+    "title": "KYMCO Racing S 150 đen 2018"
+   }
+  }
+ },
+ {
+  "id": "paw-2908",
+  "title": "2025 三陽 SYM Fiddle 125 CBS 白",
+  "year": 2025,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/paw-2908.jpg",
+  "i18n": {
+   "en": {
+    "title": "2025 SYM Fiddle 125 CBS White"
+   },
+   "vi": {
+    "title": "SYM Fiddle 125 CBS trắng 2025"
+   }
+  }
+ },
+ {
+  "id": "pcx-0677",
+  "title": "2024 山葉 YAMAHA LIMI 125 白色",
+  "year": 2024,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/pcx-0677.jpg",
+  "i18n": {
+   "en": {
+    "title": "2024 YAMAHA LIMI 125 White"
+   },
+   "vi": {
+    "title": "YAMAHA LIMI 125 trắng 2024"
+   }
+  }
+ },
+ {
+  "id": "nln-1715",
+  "title": "2021 光陽 KYMCO MANY 125 NEW 白色",
+  "year": 2021,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/nln-1715.jpg",
+  "i18n": {
+   "en": {
+    "title": "2021 KYMCO MANY 125 NEW White / Burgundy Seat"
+   },
+   "vi": {
+    "title": "KYMCO MANY 125 NEW trắng / yên đỏ đô 2021"
+   }
+  }
+ },
+ {
+  "id": "njs-8688",
+  "title": "2021 三陽 SYM JET SL 125 ABS 消光綠",
+  "year": 2021,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/njs-8688.jpg",
+  "i18n": {
+   "en": {
+    "title": "2021 SYM JET SL 125 ABS Matte Green"
+   },
+   "vi": {
+    "title": "SYM JET SL 125 ABS xanh lá nhám 2021"
+   }
+  }
+ },
+ {
+  "id": "nfb-5061",
+  "title": "2021 山葉 YAMAHA LIMI 125 白",
+  "year": 2021,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/nfb-5061.jpg",
+  "i18n": {
+   "en": {
+    "title": "2021 YAMAHA LIMI 125 White"
+   },
+   "vi": {
+    "title": "YAMAHA LIMI 125 trắng 2021"
+   }
+  }
+ },
+ {
+  "id": "nuh-0766",
+  "title": "2023 三陽 SYM JET SR 125 黑白",
+  "year": 2023,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/nuh-0766.jpg",
+  "i18n": {
+   "en": {
+    "title": "2023 SYM JET SR 125 Black & White"
+   },
+   "vi": {
+    "title": "SYM JET SR 125 đen trắng 2023"
+   }
+  }
+ },
+ {
+  "id": "nsz-3379",
+  "title": "2023 三陽 SYM JET SR 125 白",
+  "year": 2023,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/nsz-3379.jpg",
+  "i18n": {
+   "en": {
+    "title": "2023 SYM JET SR 125 White & Pink"
+   },
+   "vi": {
+    "title": "SYM JET SR 125 trắng phối hồng 2023"
+   }
+  }
+ },
+ {
+  "id": "pep-8003",
+  "title": "2012 山葉 YAMAHA 勁戰三代 125 消光黑",
+  "year": 2012,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/pep-8003.jpg",
+  "i18n": {
+   "en": {
+    "title": "2012 YAMAHA Cygnus-X Gen 3 125 Matte Black"
+   },
+   "vi": {
+    "title": "YAMAHA Cygnus-X đời 3 125 đen nhám 2012"
+   }
+  }
+ },
+ {
+  "id": "676-cxq",
+  "title": "2008 山葉 YAMAHA 勁戰二代 125 消光黑",
+  "year": 2008,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/676-cxq.jpg",
+  "i18n": {
+   "en": {
+    "title": "2008 YAMAHA Cygnus-X Gen 2 125 Matte Black"
+   },
+   "vi": {
+    "title": "YAMAHA Cygnus-X đời 2 125 đen nhám 2008"
+   }
+  }
+ },
+ {
+  "id": "237-kyp",
+  "title": "2011 山葉 YAMAHA CUXI 100 淺藍白",
+  "year": 2011,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/237-kyp.jpg",
+  "i18n": {
+   "en": {
+    "title": "2011 YAMAHA CUXI 100 Light Blue & White"
+   },
+   "vi": {
+    "title": "YAMAHA CUXI 100 xanh nhạt phối trắng 2011"
+   }
+  }
+ }
+]

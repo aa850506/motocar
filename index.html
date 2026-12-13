@@ -52,6 +52,7 @@ button{cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff;font-weight:700}
 :root:not([lang^=zh]) h1,:root:not([lang^=zh]) h2,:root:not([lang^=zh]) h3{font-family:"Alfa Slab One","Noto Sans",serif}
 :root:not([lang^=zh]) .bay h3,:root:not([lang^=zh]) .dh h2,:root:not([lang^=zh]) .calc h3{font-family:"Noto Sans",sans-serif}
+.perks{margin:8px 0 0;font-weight:700;color:#fff;font-size:15px;letter-spacing:.02em}
 @media(max-width:520px){.hd{grid-template-columns:1fr;justify-items:start}.hd{padding-top:44px}}
 </style>
 <header class="top band">
@@ -62,11 +63,14 @@ button{cursor:pointer}
    <div>
     <h1>車輛寶庫 MOTOCAR<small>LOVE CAR COME HOME</small></h1>
     <p class="addr"><span data-i18n="addr">新北市土城區中央路一段318巷2號</span> · <a data-i18n="mapSee" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8C%97%E5%B8%82%E5%9C%9F%E5%9F%8E%E5%8D%80%E4%B8%AD%E5%A4%AE%E8%B7%AF%E4%B8%80%E6%AE%B5318%E5%B7%B72%E8%99%9F">在地圖上看</a></p>
+    <p class="perks" data-i18n="perks">🇻🇳 🇮🇩 🇵🇭 都可分期 ・ 引擎皆正常 ・ 代客調整車況 ・ 快速辦理證件</p>
    </div>
   </div>
   <nav class="tabs" role="tablist">
    <button class="tab" role="tab" aria-selected="true" data-v="shop" data-i18n="tabShop">在售車輛</button>
    <a class="tab" href="#book" data-i18n="tabBook">預約看車</a>
+   <a class="tab" href="#sell" data-i18n="tabSell">舊車估價</a>
+   <a class="tab" href="#faq" data-i18n="tabFaq">常見問題</a>
    <button class="tab ai" role="tab" aria-selected="false" data-v="ai" id="aiTab" hidden>AI 上架小幫手</button>
   </nav>
  </div>
@@ -101,6 +105,25 @@ button{cursor:pointer}
 .st{position:absolute;left:8px;top:8px;font-size:13px;font-weight:700;border-radius:6px;padding:2px 10px;background:var(--red);color:#fff}
 .st.res{background:#e8a317;color:#111}
 .bay.sold{opacity:.6}
+.fav{position:absolute;right:8px;top:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:19px;line-height:1;display:grid;place-items:center;z-index:2}
+.fav[aria-pressed=true]{background:#fff;color:var(--red)}
+.grid.mini .fav{width:28px;height:28px;font-size:14px;right:4px;top:4px}
+.newb{position:absolute;left:8px;bottom:8px;background:#111;color:#fff;font-size:12px;font-weight:900;border-radius:6px;padding:1px 8px;letter-spacing:.04em}
+.grid.mini .newb{font-size:10px;padding:0 5px;left:4px;bottom:4px}
+.trust{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:#2e7d32;font-weight:700;margin:-4px 0 8px}
+@media (prefers-color-scheme:dark){.trust{color:#81c784}}
+.grid.mini .trust{display:none}
+.vbtns{display:flex;gap:6px;flex-wrap:wrap}
+.vbtn[aria-pressed=true].fv{background:var(--red);border-color:var(--red);color:#fff}
+.soldA{margin-top:34px}
+.soldA h2,.sec h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:4px}
+.soldA .lead,.sec .lead{color:var(--mute);margin:0 0 14px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sg div{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+.sg img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:grayscale(.85);opacity:.75}
+.sg b{display:block;font-size:13px;line-height:1.35;padding:6px 8px 0}
+.sg small{display:block;color:var(--mute);font-size:12px;padding:0 8px 8px}
+.sg .stamp{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%) rotate(-12deg);border:3px solid var(--red);color:var(--red);background:rgba(255,255,255,.85);font-weight:900;font-size:16px;padding:0 10px;border-radius:6px;letter-spacing:.1em}
 .bay .b{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
 .bay h3{font-family:"Noto Sans TC",sans-serif;font-size:18px;font-weight:900}
 .meta{color:var(--mute);font-size:14px;margin:2px 0 10px}
@@ -118,8 +141,9 @@ button{cursor:pointer}
   <div class="f"><label for="fSort" data-i18n="fSort">排序</label><select id="fSort"><option value="new" data-i18n="sNew">最新上架</option><option value="pa" data-i18n="sPa">價格低到高</option><option value="pd" data-i18n="sPd">價格高到低</option><option value="yr" data-i18n="sYr">年份新到舊</option><option value="km" data-i18n="sKm">里程少到多</option></select></div>
   <div class="f"><label for="q" data-i18n="fQ">搜尋</label><input type="search" id="q" placeholder="品牌或車型" data-i18n-ph="fQph"></div>
  </div>
- <div class="cntRow"><p class="cnt" id="count" data-i18n="loading">車輛清單載入中…</p><button class="vbtn" id="vMode" type="button" aria-pressed="false"></button></div>
+ <div class="cntRow"><p class="cnt" id="count" data-i18n="loading">車輛清單載入中…</p><div class="vbtns"><button class="vbtn fv" id="vFav" type="button" aria-pressed="false"></button><button class="vbtn" id="vMode" type="button" aria-pressed="false"></button></div></div>
  <div class="grid" id="grid"></div>
+ <section class="soldA" id="soldA" hidden><h2 data-i18n="soldH">最近售出</h2><p class="lead" data-i18n="soldP">這些車已經找到新主人。喜歡類似的車款，歡迎用 LINE 問我們有沒有新到貨。</p><div class="sg" id="soldG"></div></section>
 </div></main>
 
 <style>
@@ -188,6 +212,67 @@ button{cursor:pointer}
 </div></section>
 
 <style>
+.sec .wrap{max-width:1240px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.why b{display:block;font-size:18px;margin-bottom:4px}
+.why p{margin:0;color:var(--mute);font-size:15px}
+.sellw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.sellw ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.sellw .note{border-left:4px solid var(--red);padding:8px 12px;background:var(--bg);border-radius:6px;font-size:15px;margin:12px 0 0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.faq summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--red)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0;padding:0 16px 14px;color:var(--mute)}
+.gr{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;color:inherit}
+@media(max-width:760px){.sellw{grid-template-columns:1fr}}
+</style>
+<section class="sec band" id="why" style="padding-top:0"><div class="wrap">
+ <h2 data-i18n="whyH">為什麼來車輛寶庫</h2>
+ <p class="lead" data-i18n="whyP">土城實體店面，車子都在現場，歡迎來看、來試。</p>
+ <div class="why">
+  <div><b data-i18n="w1h">🔧 引擎皆正常</b><p data-i18n="w1p">每台車上架前都檢查過引擎與車況，有問題的車不上架。</p></div>
+  <div><b data-i18n="w2h">🛠 代客調整車況</b><p data-i18n="w2p">交車前依你的需求幫你調整，騎得順再交給你。</p></div>
+  <div><b data-i18n="w3h">💳 都可分期</b><p data-i18n="w3p">台灣人、外籍學生、移工都有方案，越南、印尼、菲律賓朋友都可以辦。</p></div>
+  <div><b data-i18n="w4h">📄 快速辦理證件</b><p data-i18n="w4p">過戶、證件我們幫你跑，交車方便。</p></div>
+ </div>
+ <p style="margin-top:14px"><a class="gr" id="gRev" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E8%BB%8A%E8%BC%9B%E5%AF%B6%E5%BA%AB+%E6%96%B0%E5%8C%97%E5%B8%82%E5%9C%9F%E5%9F%8E%E5%8D%80%E4%B8%AD%E5%A4%AE%E8%B7%AF%E4%B8%80%E6%AE%B5318%E5%B7%B72%E8%99%9F"><span aria-hidden="true">⭐</span><span data-i18n="gRev">看 Google 評價</span></a></p>
+</div></section>
+
+<section class="sec band" id="sell" style="padding-top:0"><div class="wrap">
+ <div class="sellw">
+  <div>
+   <h2 data-i18n="sellH">舊車估價・可折抵</h2>
+   <p class="lead" data-i18n="sellP">想換車或賣車？用 LINE 傳資料給我們，現場人員看過後回覆估價，買新車可直接折抵。</p>
+   <a class="line" id="sellLine" target="_blank" rel="noopener" data-i18n="sellBtn">加 LINE 估價 @381zscej</a>
+  </div>
+  <div>
+   <b data-i18n="sellNeed">估價請準備：</b>
+   <ol>
+    <li data-i18n="s1">行照照片</li>
+    <li data-i18n="s2">車子前、後、左、右四面照片，有刮傷的地方拍近照</li>
+    <li data-i18n="s3">總里程（儀表板照片）</li>
+    <li data-i18n="s4">有沒有事故、泡水或待修的地方</li>
+    <li data-i18n="s5">你期望的價格</li>
+   </ol>
+   <p class="note" data-i18n="sellNote">照片越清楚，估價越準。實際價格以現場看車為準。</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec band faq" id="faq" style="padding-top:0"><div class="wrap">
+ <h2 data-i18n="faqH">常見問題</h2>
+ <p class="lead" data-i18n="faqP">還有其他問題，按右下角直接用 LINE 問現場人員。</p>
+ <details><summary data-i18n="q1">可以試車嗎？</summary><p data-i18n="a1">可以。請攜帶駕照正本到店，建議先用 LINE 預約，確認車子還在。</p></details>
+ <details><summary data-i18n="q2">誰可以辦分期？</summary><p data-i18n="a2">台灣人、外籍學生、移工都有分期方案，越南、印尼、菲律賓朋友都可以辦。每台車的頁面都有「分期試算」可以先算月付，實際以核准結果為準。</p></details>
+ <details><summary data-i18n="q3">過戶和證件誰處理？</summary><p data-i18n="a3">由我們代辦，快速辦好，交車方便。需要準備的證件請用 LINE 詢問現場人員。</p></details>
+ <details><summary data-i18n="q4">舊車可以折抵嗎？</summary><p data-i18n="a4">可以。用 LINE 傳行照和車況照片先估價，或直接騎來店裡現場估。</p></details>
+ <details><summary data-i18n="q5">網站上的車都還在嗎？</summary><p data-i18n="a5">網站每天更新，賣掉的車會下架。每台都只有一台，售出就沒了，喜歡的話建議先 LINE 確認或預約看車。</p></details>
+ <details><summary data-i18n="q6">照片和實車會不會不一樣？</summary><p data-i18n="a6">照片都是在店裡實拍。螢幕顏色可能有些差異，以現場實車為準。</p></details>
+</div></section>
+
+<style>
 .book{background:var(--blk);color:#f4f2ee}
 .book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px)}
 .book h2{font-size:clamp(28px,4vw,40px);color:#fff}
@@ -224,7 +309,7 @@ footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
   </form>
  </div>
 </div></section>
-<footer>車輛寶庫 MOTOCAR · BEN &amp; JUN · <span data-i18n="addr">新北市土城區中央路一段318巷2號</span></footer>
+<footer>車輛寶庫 MOTOCAR · BEN &amp; JUN · <span data-i18n="addr">新北市土城區中央路一段318巷2號</span> · LINE @381zscej</footer>
 
 <style>
 dialog{border:0;border-radius:16px;padding:0;width:min(980px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--ink)}
@@ -260,13 +345,25 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .seg{display:flex;gap:6px}
 .seg button{min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:transparent;padding:4px 12px}
 .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--card);font-weight:700}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips2 span{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,#2e7d32 12%,var(--card));color:#2e7d32}
+@media (prefers-color-scheme:dark){.chips2 span{color:#81c784}}
+.only{font-size:14px;color:var(--mute);margin:-6px 0 12px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.cta .line{grid-column:1/-1;min-height:50px}
+.cta .btn{width:100%}
+.cta a.btn{color:var(--ink)}
+.cta .btn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.rel{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
+.rel h3{font-family:"Noto Sans TC",sans-serif;font-size:18px;margin-bottom:10px}
+.rel .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:9;max-width:calc(100% - 32px)}
 @media(max-width:720px){.db{grid-template-columns:1fr}}
 </style>
 <dialog id="dlg"><div class="dh"><h2 id="dT"></h2><button class="x" id="dX" aria-label="關閉" data-i18n-al="close">✕</button></div><div id="dB"></div></dialog>
 <div class="toast" id="toast" hidden></div>
 
-<script src="bikes.js?v=8bf2e309a8"></script>
+<script src="bikes.js?v=a75fdf5cb7"></script>
 <script src="rates.js?v=db6f5dff5d"></script>
 <script>
 {
@@ -284,8 +381,13 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>'NT$'+Math.round(+n||0).toLocaleString('zh-TW');
 const num=v=>{const n=parseInt(String(v??'').replace(/[^\d]/g,''),10);return isNaN(n)?null:n};
 const blob=id=>STATIC?(STATIC.img[id]||''):'/_blob/'+encodeURIComponent(id);
-const st={mini:(()=>{try{return !!localStorage.getItem('motocar-mini')}catch(x){return false}})(),cat:[],max:[],sort:'new',q:'',bikes:[],loaded:false,edit:null,canEdit:false};
+const st={fav:(()=>{try{return new Set(JSON.parse(localStorage.getItem('motocar-fav')||'[]'))}catch(x){return new Set()}})(),onlyFav:false,mini:(()=>{try{return !!localStorage.getItem('motocar-mini')}catch(x){return false}})(),cat:[],max:[],sort:'new',q:'',bikes:[],loaded:false,edit:null,canEdit:false};
 let db=null,assets=null,sample=null,imgMax=6;
+const saveFav=()=>{try{localStorage.setItem('motocar-fav',JSON.stringify([...st.fav]))}catch(x){}};
+const togFav=id=>{st.fav.has(id)?st.fav.delete(id):st.fav.add(id);saveFav()};
+const PLATE=/^[a-z0-9]{2,4}-[a-z0-9]{2,4}$/;
+const lineMsg=m=>'https://line.me/R/oaMessage/'+encodeURIComponent(SHOP_LINE)+'/?'+encodeURIComponent(m);
+const isNew=b=>b.createdAt&&Date.now()-b.createdAt<4*864e5;
 const toast=m=>{const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3000)};
 
 /* ---------- 語言 ---------- */
@@ -314,6 +416,19 @@ Object.assign(I18N.zh,{fCat:'類別（可複選）',fMax:'預算（可複選）'
  calc:'分期試算',who:'身分',local:'台灣人／外籍學生',migrant:'移工',dp:'頭期款',nt:'元',noLoan:'頭期款已付清全額，不需要分期。',minLoan:m=>'分期金額最少 '+m+'，請降低頭期款。',maxLoan:(w,m,d)=>(w==='migrant'?'移工方案':'此方案')+'分期金額最高 '+m+'，頭期款至少要 '+d+'。',loanAmt:(a,r)=>'分期金額 '+a+(r?'（依分期表以千元進位）':''),terms:'期數',monthly:'每月付',total:'分期總額',mo:t=>t+' 期',
  fee:f=>'簽約時另需<b>銀行設定費 '+f+'</b>',feeNeed:(d,f,s)=>'，首次需準備：頭期款 '+d+' ＋ 設定費 '+f+' ＝ <b>'+s+'</b>',eliM:'移工專用分期方案，分期金額 15,000～40,000 元。',eliL:'適用台灣人及外籍學生，年滿 20 歲、有固定工作、無信用不良紀錄（未滿 20 歲需法定代理人書面同意）。',excl:'不含強制險及領牌費用。實際核准與月付以分期公司審核為準。',
  eName:'請填寫姓名',ePhone:'請輸入 09 開頭的 10 碼手機號碼',eDate:'請選擇明天以後的日期',doneH:'還差一步：用 LINE 傳給我們',doneP:'按下面的綠色按鈕會打開 LINE，訊息已經幫你填好，<b>按「傳送」</b>才算預約完成。',doneP2:'請把以下內容傳給車輛寶庫，我們確認後會和你聯絡。',lineBtn:'用 LINE 傳送預約',copy:'複製預約內容',copied:'已複製',copyFail:'無法複製，請手動選取',again:'重新填寫',langName:'中文'});
+/* 新增：考慮清單、售出紀錄、估價、常見問題等文字 */
+Object.assign(I18N.zh,{fav:'加入考慮清單',faved:'已在考慮清單',favList:n=>'♥ 考慮清單'+(n?' '+n:''),favEmpty:'考慮清單是空的',favEmptyP:'看到喜歡的車，按照片右上角的 ♡ 就會存在這裡。',nw:'新到',tr1:'✓ 引擎正常',tr2:'✓ 可分期',tr3:'✓ 代辦過戶',only:'每台只有一台，售出即無',askLine:'加 LINE 問這台',instal:'分期方案',share:'分享',copiedLink:'連結已複製',rel:'類似車款',soldAt:m=>m.replace('-','/')+' 售出',soldTag:'已售出',
+ lineAsk:(t,p,pl)=>'你好，我想詢問這台車：'+t+'（'+p+'）'+(pl?'\n車牌：'+pl:''),lineInst:(t,p)=>'你好，我想詢問這台車的分期方案：'+t+'（'+p+'）',lineSell:'你好，我想估價舊車：\n車款：\n年份：\n里程：\n（附上行照和四面照片）'});
+Object.assign(I18N.en,{perks:'🇻🇳 🇮🇩 🇵🇭 Instalments for everyone ・ Engines checked ・ Set-up to your liking ・ Paperwork done fast',tabSell:'Trade-in valuation',tabFaq:'FAQ',fav:'Add to shortlist',faved:'In your shortlist',favList:n=>'♥ Shortlist'+(n?' '+n:''),favEmpty:'Your shortlist is empty',favEmptyP:'Tap ♡ on a photo to save bikes you like here.',nw:'NEW',tr1:'✓ Engine checked',tr2:'✓ Instalments',tr3:'✓ Transfer handled',only:'Each bike is one of a kind – once sold, it is gone',askLine:'Ask about this bike on LINE',instal:'Instalment plans',share:'Share',copiedLink:'Link copied',rel:'Similar bikes',soldAt:m=>'Sold '+m.replace('-','/'),soldTag:'SOLD',
+ lineAsk:(t,p,pl)=>'Hi, I would like to ask about this bike: '+t+' ('+p+')'+(pl?'\nPlate: '+pl:''),lineInst:(t,p)=>'Hi, I would like to ask about instalment plans for: '+t+' ('+p+')',lineSell:'Hi, I would like a valuation for my bike:\nModel:\nYear:\nMileage:\n(registration and 4-side photos attached)',
+ soldH:'Recently sold',soldP:'These bikes have found new owners. Like one of them? Ask us on LINE about similar new arrivals.',whyH:'Why MOTOCAR',whyP:'A real shop in Tucheng – every bike is here to see and test ride.',w1h:'🔧 Engines checked',w1p:'Every bike’s engine and condition is checked before listing. Bikes with problems are not listed.',w2h:'🛠 Set up for you',w2p:'Before handover we adjust the bike to suit you.',w3h:'💳 Instalments for everyone',w3p:'Plans for Taiwanese, foreign students and migrant workers – Vietnamese, Indonesian and Filipino friends welcome.',w4h:'📄 Paperwork done fast',w4p:'We handle the ownership transfer and documents for you.',gRev:'See Google reviews',
+ sellH:'Trade-in valuation',sellP:'Want to sell or trade in? Send us the details on LINE and our staff will reply with a valuation. It can go straight towards your next bike.',sellBtn:'Get a valuation on LINE @381zscej',sellNeed:'Please prepare:',s1:'Photo of the registration (行照)',s2:'Front, back, left and right photos, with close-ups of any scratches',s3:'Total mileage (photo of the dashboard)',s4:'Any accident, flood damage or repairs needed',s5:'The price you hope for',sellNote:'Clearer photos give a more accurate valuation. The final price is confirmed after we see the bike.',
+ faqH:'FAQ',faqP:'Anything else? Tap the green button at the bottom right to ask our staff on LINE.',q1:'Can I test ride?',a1:'Yes. Bring your original driving licence. We suggest booking on LINE first to make sure the bike is still here.',q2:'Who can get instalments?',a2:'We have plans for Taiwanese, foreign students and migrant workers – Vietnamese, Indonesian and Filipino friends welcome. Each bike page has an instalment calculator; final terms depend on approval.',q3:'Who handles the transfer and documents?',a3:'We do it for you, quickly. Ask our staff on LINE which documents to bring.',q4:'Can I trade in my old bike?',a4:'Yes. Send registration and condition photos on LINE for a valuation, or ride it to the shop.',q5:'Are all bikes on the site still available?',a5:'The site is updated daily and sold bikes are removed. Each bike is one of a kind, so we suggest confirming on LINE or booking a viewing.',q6:'Will the bike look like the photos?',a6:'All photos are taken in our shop. Screen colours may differ slightly; the bike itself is what counts.'});
+Object.assign(I18N.vi,{perks:'🇻🇳 🇮🇩 🇵🇭 Ai cũng trả góp được ・ Máy đều tốt ・ Chỉnh xe theo ý bạn ・ Làm giấy tờ nhanh',tabSell:'Định giá xe cũ',tabFaq:'Câu hỏi thường gặp',fav:'Thêm vào danh sách',faved:'Đã lưu',favList:n=>'♥ Xe đã lưu'+(n?' '+n:''),favEmpty:'Chưa lưu xe nào',favEmptyP:'Bấm ♡ trên ảnh để lưu xe bạn thích.',nw:'MỚI',tr1:'✓ Máy tốt',tr2:'✓ Trả góp',tr3:'✓ Lo sang tên',only:'Mỗi xe chỉ có một chiếc, bán là hết',askLine:'Hỏi chiếc này qua LINE',instal:'Gói trả góp',share:'Chia sẻ',copiedLink:'Đã sao chép liên kết',rel:'Xe tương tự',soldAt:m=>'Đã bán '+m.replace('-','/'),soldTag:'ĐÃ BÁN',
+ lineAsk:(t,p,pl)=>'Xin chào, tôi muốn hỏi chiếc xe này: '+t+' ('+p+')'+(pl?'\nBiển số: '+pl:''),lineInst:(t,p)=>'Xin chào, tôi muốn hỏi gói trả góp cho xe: '+t+' ('+p+')',lineSell:'Xin chào, tôi muốn định giá xe cũ:\nMẫu xe:\nNăm:\nSố km:\n(kèm ảnh cà vẹt và 4 mặt xe)',
+ soldH:'Xe vừa bán',soldP:'Những chiếc này đã có chủ mới. Thích mẫu nào, hãy nhắn LINE hỏi xe tương tự mới về.',whyH:'Vì sao chọn MOTOCAR',whyP:'Cửa hàng thật ở Thổ Thành, xe có sẵn để xem và chạy thử.',w1h:'🔧 Máy đều tốt',w1p:'Mỗi xe đều được kiểm tra máy và tình trạng trước khi đăng. Xe có vấn đề không đăng bán.',w2h:'🛠 Chỉnh xe cho bạn',w2p:'Trước khi giao xe, chúng tôi chỉnh theo ý bạn.',w3h:'💳 Ai cũng trả góp được',w3p:'Có gói cho người Đài Loan, du học sinh và lao động nước ngoài – bạn Việt Nam, Indonesia, Philippines đều làm được.',w4h:'📄 Làm giấy tờ nhanh',w4p:'Chúng tôi lo sang tên và giấy tờ cho bạn.',gRev:'Xem đánh giá Google',
+ sellH:'Định giá xe cũ – đổi xe',sellP:'Muốn bán hoặc đổi xe? Gửi thông tin qua LINE, nhân viên sẽ báo giá. Có thể trừ thẳng vào xe mới.',sellBtn:'Định giá qua LINE @381zscej',sellNeed:'Vui lòng chuẩn bị:',s1:'Ảnh cà vẹt xe (行照)',s2:'Ảnh trước, sau, trái, phải và ảnh cận chỗ trầy xước',s3:'Tổng số km (ảnh đồng hồ)',s4:'Xe có từng tai nạn, ngập nước hay cần sửa gì không',s5:'Giá bạn mong muốn',sellNote:'Ảnh càng rõ, giá càng chính xác. Giá cuối cùng theo xe thực tế.',
+ faqH:'Câu hỏi thường gặp',faqP:'Còn thắc mắc? Bấm nút xanh góc phải bên dưới để hỏi nhân viên qua LINE.',q1:'Có được chạy thử không?',a1:'Được. Mang bằng lái bản gốc đến cửa hàng, nên đặt lịch qua LINE trước để chắc xe còn.',q2:'Ai có thể trả góp?',a2:'Có gói cho người Đài Loan, du học sinh và lao động nước ngoài – bạn Việt Nam, Indonesia, Philippines đều làm được. Mỗi xe đều có phần tính trả góp; kết quả cuối cùng theo xét duyệt.',q3:'Ai lo sang tên và giấy tờ?',a3:'Chúng tôi làm giúp bạn, nhanh gọn. Hỏi nhân viên qua LINE cần mang giấy tờ gì.',q4:'Có đổi xe cũ được không?',a4:'Được. Gửi ảnh cà vẹt và tình trạng xe qua LINE để định giá, hoặc chạy thẳng đến cửa hàng.',q5:'Xe trên web còn không?',a5:'Web cập nhật mỗi ngày, xe bán rồi sẽ gỡ. Mỗi xe chỉ có một chiếc, nên hỏi LINE hoặc đặt lịch xem trước.',q6:'Xe thật có giống ảnh không?',a6:'Ảnh đều chụp thật tại cửa hàng. Màu màn hình có thể hơi khác, xe thật là chuẩn.'});
 let LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(I18N[q])return q;try{const s=localStorage.getItem('motocar-lang');if(I18N[s])return s}catch(e){}const n=(navigator.language||'').toLowerCase();return n.startsWith('vi')?'vi':n.startsWith('zh')?'zh':n?'en':'zh'})();
 const t=(k,...a)=>{const v=I18N[LANG][k]??I18N.zh[k];return typeof v==='function'?v(...a):v};
 const tv=(group,v)=>(I18N[LANG][group]||{})[v]||v;/* 資料值（類別、狀態…） */
@@ -334,7 +449,7 @@ let cur_b=null;
 /* ---------- 客人看的車輛清單 ---------- */
 function list(){
  const q=st.q.toLowerCase().replace(/\s+/g,'');
- let r=st.bikes.filter(b=>(!st.cat.length||st.cat.includes(sizeOf(b)))&&(!st.max.length||st.max.some(k=>inBudget(b,k)))&&(!q||[b.title,b.brand,b.model,...(b.tags||[]),...['en','vi'].map(l=>b.i18n?.[l]?.title||'')].join(' ').toLowerCase().replace(/\s+/g,'').includes(q)));
+ let r=st.bikes.filter(b=>(!st.onlyFav||st.fav.has(b.id))&&(!st.cat.length||st.cat.includes(sizeOf(b)))&&(!st.max.length||st.max.some(k=>inBudget(b,k)))&&(!q||[b.title,b.brand,b.model,...(b.tags||[]),...['en','vi'].map(l=>b.i18n?.[l]?.title||'')].join(' ').toLowerCase().replace(/\s+/g,'').includes(q)));
  const f={new:(a,b)=>(b.createdAt||0)-(a.createdAt||0),pa:(a,b)=>a.price-b.price,pd:(a,b)=>b.price-a.price,yr:(a,b)=>(b.year||0)-(a.year||0),km:(a,b)=>(a.mileage??1e9)-(b.mileage??1e9)}[st.sort];
  r.sort(f);
  return r.sort((a,b)=>(a.status==='已售出')-(b.status==='已售出'));
@@ -344,23 +459,26 @@ function renderShop(){
  const sz=SIZES.filter(c=>!st.bikes.length||st.bikes.some(b=>sizeOf(b)===c));
  $('#fCat').innerHTML=`<button class="chip" data-c="" aria-pressed="${!st.cat.length}">${esc(t('all'))}</button>`+sz.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${st.cat.includes(c)}">${esc(t('size')[c])}</button>`).join('');
  $('#fMax').innerHTML=`<button class="chip" data-c="" aria-pressed="${!st.max.length}">${esc(t('all'))}</button>`+BUDGETS.map(([k])=>`<button class="chip" data-c="${k}" aria-pressed="${st.max.includes(k)}">${esc(t('bud')[k])}</button>`).join('');
- $('#grid').classList.toggle('mini',st.mini);$('#vMode').textContent=st.mini?t('vBig'):t('vSmall');$('#vMode').setAttribute('aria-pressed',st.mini);
+ $('#grid').classList.toggle('mini',st.mini);$('#vMode').textContent=st.mini?t('vBig'):t('vSmall');$('#vMode').setAttribute('aria-pressed',st.mini);$('#vFav').textContent=t('favList',st.fav.size);$('#vFav').setAttribute('aria-pressed',st.onlyFav);
  if(!st.loaded)return;
  const r=list(),on=st.bikes.filter(b=>b.status==='在售').length;
  $('#count').textContent=st.bikes.length?t('count',on,r.length!==st.bikes.length?r.length:null):'';
  if(!st.bikes.length){$('#grid').innerHTML=`<div class="msg"><h3>${t('soon')}</h3><p>${st.canEdit?'用上方的「AI 上架小幫手」丟照片，就能上架第一台車。':t('soonP')}</p>${st.canEdit?'<button class="btn p" data-go-ai>開始上架</button>':''}</div>`;return}
  $('#grid').innerHTML=r.length?r.map(b=>`<article class="bay ${b.status==='已售出'?'sold':''}" data-id="${esc(b.id)}" tabindex="0">
-  <div class="ph">${b.photos?.[0]?`<img src="${blob(b.photos[0])}" alt="${esc(L(b,'title'))}" loading="lazy">`:''}${b.status!=='在售'?`<span class="st ${b.status==='已預訂'?'res':''}">${esc(tv('status',b.status))}</span>`:''}${b.photos?.length>1?`<span class="n">${t('photos',b.photos.length)}</span>`:''}</div>
-  <div class="b"><h3>${esc(st.mini?[b.year,L(b,'model')].filter(Boolean).join(' '):L(b,'title'))}</h3><div class="meta">${esc(st.mini?[b.year?t('yr',b.year):'',b.mileage!=null?b.mileage.toLocaleString(LANG==='vi'?'vi-VN':'zh-TW')+' km':''].filter(Boolean).join(' · '):meta(b))}</div><div class="price">${fmt(b.price)}</div></div></article>`).join(''):`<div class="msg"><h3>${t('none')}</h3><p>${t('noneP')}</p></div>`;
+  <div class="ph">${b.photos?.[0]?`<img src="${b.thumb&&STATIC?b.thumb:blob(b.photos[0])}" data-full="${blob(b.photos[0])}" onerror="if(this.dataset.full&&this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full" alt="${esc(L(b,'title'))}" loading="lazy" decoding="async">`:''}<button class="fav" type="button" data-fav="${esc(b.id)}" aria-pressed="${st.fav.has(b.id)}" aria-label="${esc(st.fav.has(b.id)?t('faved'):t('fav'))}">${st.fav.has(b.id)?'♥':'♡'}</button>${isNew(b)&&b.status==='在售'?`<span class="newb">${esc(t('nw'))}</span>`:''}${b.status!=='在售'?`<span class="st ${b.status==='已預訂'?'res':''}">${esc(tv('status',b.status))}</span>`:''}${b.photos?.length>1?`<span class="n">${t('photos',b.photos.length)}</span>`:''}</div>
+  <div class="b"><h3>${esc(st.mini?[b.year,L(b,'model')].filter(Boolean).join(' '):L(b,'title'))}</h3><div class="meta">${esc(st.mini?[b.year?t('yr',b.year):'',b.mileage!=null?b.mileage.toLocaleString(LANG==='vi'?'vi-VN':'zh-TW')+' km':''].filter(Boolean).join(' · '):meta(b))}</div>${b.status==='在售'?`<div class="trust"><span>${esc(t('tr1'))}</span><span>${esc(t('tr2'))}</span><span>${esc(t('tr3'))}</span></div>`:''}<div class="price">${fmt(b.price)}</div></div></article>`).join(''):st.onlyFav?`<div class="msg"><h3>${t('favEmpty')}</h3><p>${t('favEmptyP')}</p></div>`:`<div class="msg"><h3>${t('none')}</h3><p>${t('noneP')}</p></div>`;
+ const sold=STATIC?.sold||[];$('#soldA').hidden=!sold.length;
+ $('#soldG').innerHTML=sold.map(x=>`<div><img src="${esc(x.thumb)}" alt="" loading="lazy" decoding="async"><span class="stamp">${esc(t('soldTag'))}</span><b>${esc((LANG!=='zh'&&x.i18n?.[LANG]?.title)||x.title)}</b><small>${esc(t('soldAt',x.soldAt||''))}</small></div>`).join('');
  const keep=$('#bModel').value;$('#bModel').innerHTML='<option value="">'+esc(t('bUndec')??'還沒決定，想先來店看看')+'</option>'+st.bikes.filter(b=>b.status!=='已售出').map(b=>`<option value="${esc(b.id)}">${esc(L(b,'title'))}（${fmt(b.price)}）</option>`).join('');$('#bModel').value=keep;
 }
 const multi=(key)=>e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c,a=st[key];st[key]=!c?[]:a.includes(c)?a.filter(x=>x!==c):[...a,c];renderShop()};
 $('#fCat').onclick=multi('cat');
 $('#fMax').onclick=multi('max');
+$('#vFav').onclick=()=>{st.onlyFav=!st.onlyFav;renderShop()};
 $('#vMode').onclick=()=>{st.mini=!st.mini;try{localStorage.setItem('motocar-mini',st.mini?'1':'')}catch(x){}renderShop()};
 $('#fSort').onchange=e=>{st.sort=e.target.value;renderShop()};
 $('#q').oninput=e=>{st.q=e.target.value.trim();renderShop()};
-const openCard=e=>{if(e.target.closest('[data-go-ai]'))return show('ai');const c=e.target.closest('.bay');if(c)detail(st.bikes.find(b=>b.id===c.dataset.id))};
+const openCard=e=>{if(e.target.closest('[data-go-ai]'))return show('ai');const fv=e.target.closest('[data-fav]');if(fv){e.stopPropagation();togFav(fv.dataset.fav);renderShop();return}const c=e.target.closest('.bay');if(c)detail(st.bikes.find(b=>b.id===c.dataset.id))};
 $('#grid').onclick=openCard;
 $('#grid').onkeydown=e=>{if(e.key==='Enter')openCard(e)};
 
@@ -369,6 +487,7 @@ const dlg=$('#dlg');
 const closeDlg=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
 $('#dX').onclick=closeDlg;
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
+dlg.addEventListener('close',()=>{if(/^#[a-z0-9-]+$/.test(location.hash)&&st.bikes.some(b=>'#'+b.id===location.hash))history.replaceState(null,'',location.pathname+location.search)});
 function detail(b){
  if(!b)return;cur_b=b;
  $('#dT').textContent=L(b,'title');
@@ -378,7 +497,7 @@ function detail(b){
   ${ph.length>1?`<button class="gn l" data-g="-1" aria-label="${t('prev')}">‹</button><button class="gn r" data-g="1" aria-label="${t('next')}">›</button>`:''}</div>
   ${ph.length>1?`<div class="dots" id="dots">${ph.map((p,i)=>`<img src="${blob(p)}" data-i="${i}" class="${i?'':'on'}" alt="">`).join('')}</div>`:''}
   <p id="dDesc"></p><ul class="hi" id="dHi"></ul></div>
-  <div><div class="big">${fmt(b.price)}</div>
+  <div><div class="big">${fmt(b.price)}</div>${b.status==='在售'?`<div class="chips2"><span>${esc(t('tr1'))}</span><span>${esc(t('tr2'))}</span><span>${esc(t('tr3'))}</span></div><p class="only">${esc(t('only'))}</p>`:''}
   <table class="spec"><tbody>${[[t('sStatus'),tv('status',b.status)],[t('sCond'),tv('cond',b.condition)],[t('sBrand'),L(b,'brand')],[t('sModel'),L(b,'model')],[t('sCat'),tv('cat',b.category)],[t('sYear'),b.year?t('yr',b.year):''],[t('sKm2'),b.mileage!=null?b.mileage.toLocaleString(LANG==='vi'?'vi-VN':'zh-TW')+' km':''],[t('sCc'),b.cc],[t('sColor'),L(b,'color')]].filter(r=>r[1]).map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>
   ${window.__RATES__?`<div class="calc"><h3>${t('calc')}</h3>
    <div class="row"><span>${t('who')}</span><div class="seg" id="who" style="flex-wrap:wrap"><button data-w="local" aria-pressed="true">${t('local')}</button><button data-w="migrant" aria-pressed="false">${t('migrant')}</button></div></div>
@@ -386,7 +505,8 @@ function detail(b){
    <div id="amt" class="meta" style="margin:4px 0"></div>
    <div class="scroll"><table class="ptab" id="ptab"></table></div>
    <div class="meta" id="mx" style="margin-top:8px"></div></div>`:''}
-  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">${b.status!=='已售出'?`<button class="btn p" id="dBook" style="flex:1">${t('bookThis')}</button>`:''}${st.canEdit?`<button class="btn" id="dEdit">編輯</button>`:''}</div></div></div>`;
+  <div class="cta">${b.status!=='已售出'&&SHOP_LINE?`<a class="line" target="_blank" rel="noopener" href="${esc(lineMsg(t('lineAsk',L(b,'title'),fmt(b.price),PLATE.test(b.id)?b.id.toUpperCase():'')))}">${esc(t('askLine'))}</a>`:''}${b.status!=='已售出'?`<button class="btn p" id="dBook">${t('bookThis')}</button>${SHOP_LINE?`<a class="btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(lineMsg(t('lineInst',L(b,'title'),fmt(b.price))))}">${esc(t('instal'))}</a>`:''}`:''}<button class="btn" id="dFav" aria-pressed="${st.fav.has(b.id)}">${st.fav.has(b.id)?'♥ '+esc(t('faved')):'♡ '+esc(t('fav'))}</button><button class="btn" id="dShare">${esc(t('share'))}</button>${st.canEdit?`<button class="btn" id="dEdit">編輯</button>`:''}</div></div>
+  ${(()=>{const sz=sizeOf(b),rel=st.bikes.filter(x=>x.id!==b.id&&x.status==='在售').map(x=>[x,(sizeOf(x)===sz?0:50000)+Math.abs(x.price-b.price)]).sort((a,c)=>a[1]-c[1]).slice(0,3).map(a=>a[0]);return rel.length?`<div class="rel"><h3>${esc(t('rel'))}</h3><div class="grid">${rel.map(x=>`<article class="bay" data-rel="${esc(x.id)}" tabindex="0"><div class="ph"><img src="${x.thumb&&STATIC?x.thumb:blob(x.photos?.[0])}" alt="${esc(L(x,'title'))}" loading="lazy"></div><div class="b"><h3 style="font-size:15px">${esc(L(x,'title'))}</h3><div class="meta">${esc([x.year,x.mileage!=null?x.mileage.toLocaleString()+' km':''].filter(Boolean).join(' · '))}</div><div class="price" style="font-size:20px">${fmt(x.price)}</div></div></article>`).join('')}</div></div>`:''})()}</div>`;
  $('#dDesc').textContent=L(b,'desc')||'';
  $('#dHi').innerHTML=(L(b,'highlights')||[]).map(h=>`<li>${esc(h)}</li>`).join('');
  const gs=$('#gs');
@@ -420,9 +540,13 @@ function detail(b){
   dpIn.oninput=calc;
   setWho('local');
  }
+ $('#dFav').onclick=()=>{togFav(b.id);renderShop();const on=st.fav.has(b.id);$('#dFav').setAttribute('aria-pressed',on);$('#dFav').textContent=(on?'♥ ':'♡ ')+t(on?'faved':'fav')};
+ $('#dShare').onclick=async()=>{const url=location.href.split('#')[0]+'#'+b.id;try{if(navigator.share){await navigator.share({title:L(b,'title')+' '+fmt(b.price),url});return}}catch(x){return}try{await navigator.clipboard.writeText(url);toast(t('copiedLink'))}catch(x){toast(url)}};
+ $('#dB').querySelectorAll('[data-rel]').forEach(el=>{const go=()=>{const x=st.bikes.find(y=>y.id===el.dataset.rel);if(x){$('#dlg').scrollTop=0;detail(x)}};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter')go()}});
+ if(location.hash!=='#'+b.id)history.replaceState(null,'','#'+b.id);
  const bk=$('#dBook');if(bk)bk.onclick=()=>{closeDlg();$('#bModel').value=b.id;$('#book').scrollIntoView({behavior:'smooth'})};
  const ed=$('#dEdit');if(ed)ed.onclick=()=>{closeDlg();loadEdit(b)};
- if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+ if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
 }
 
 /* ---------- 分頁 ---------- */
@@ -581,9 +705,10 @@ $('#exp').onclick=async()=>{
  finally{btn.disabled=false}
 };
 
-applyLang();renderShop();
+const setSell=()=>{const a=$('#sellLine');if(a)a.href=lineMsg(t('lineSell'))};
+applyLang();setSell();$('#lang').addEventListener('click',()=>setTimeout(setSell,0));renderShop();
 (async()=>{
- if(STATIC){st.bikes=STATIC.bikes||[];st.loaded=true;renderShop();return}
+ if(STATIC){st.bikes=STATIC.bikes||[];st.loaded=true;renderShop();const h=location.hash.slice(1),hb=h&&st.bikes.find(b=>b.id===h);if(hb)detail(hb);return}
  const timer=setTimeout(()=>{if(!st.loaded){$('#count').textContent='車輛清單暫時連不上，請稍後重新整理。'}},10000);
  const C=window.claude;
  if(!C?.use){clearTimeout(timer);$('#count').textContent='車輛清單暫時無法載入。';return}
