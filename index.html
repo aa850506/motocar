@@ -133,6 +133,47 @@ button{cursor:pointer}
 .btn{min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;padding:8px 16px;font-weight:700}
 .btn.p{background:var(--red);border-color:var(--red);color:#fff}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+/* 手機：兩欄、篩選橫向滑動、標頭變矮 */
+@media(max-width:700px){
+ .top.band{padding:12px 14px 14px}
+ .hd{grid-template-columns:auto minmax(0,1fr)!important;gap:12px;padding-top:34px!important;align-items:center;justify-items:stretch!important}
+ .logo{width:60px;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--red)}
+ .top h1{font-size:24px}.top h1 small{font-size:11px;margin-top:2px}
+ .addr{font-size:12.5px;margin-top:4px;line-height:1.4}
+ .perks{font-size:12.5px;margin-top:4px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;margin:12px -14px 0;padding:0 14px;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{min-height:38px;padding:4px 14px;font-size:14.5px;white-space:nowrap;flex:none}
+ .lang button{min-height:30px;font-size:12.5px;padding:1px 10px}
+ #vShop.band{padding:12px 10px 24px}
+ .flt{gap:8px;margin-bottom:10px}
+ .flt .f{width:100%;gap:2px}
+ .flt .f:nth-child(3),.flt .f:nth-child(4){width:calc(50% - 4px)}
+ .flt label{font-size:12px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px}
+ .chips::-webkit-scrollbar{display:none}
+ .chip{min-height:36px;padding:4px 14px;font-size:14px;flex:none;white-space:nowrap}
+ .flt select,.flt input[type=search]{min-height:40px;padding:6px 10px;width:100%}
+ .cntRow{margin-bottom:8px}.cnt{font-size:13.5px}
+ .vbtn{min-height:34px;padding:4px 10px;font-size:13px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .bay{border-radius:10px}
+ .bay:hover{transform:none}
+ .ph{aspect-ratio:4/5}
+ .bay .b{padding:8px 9px 10px}
+ .bay h3{font-size:14.5px;line-height:1.3;font-weight:900;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .meta{font-size:12px;margin:2px 0 4px;line-height:1.35}
+ .trust{font-size:11px;gap:0 6px;margin:0 0 4px}
+ .trust span:nth-child(3){display:none}
+ .price{font-size:19px}
+ .ph .n{font-size:11px;padding:0 6px;right:6px;bottom:6px}
+ .fav{width:32px;height:32px;font-size:16px;right:6px;top:6px}
+ .st{font-size:11px;padding:1px 7px;left:6px;top:6px}
+ .newb{font-size:10.5px;left:6px;bottom:6px}
+ .grid.mini{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .grid.mini .ph{aspect-ratio:4/5}
+ .grid.mini .bay h3{font-size:12px}
+}
 </style>
 <main id="vShop" class="band"><div class="wrap">
  <div class="flt">
