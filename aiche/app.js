@@ -241,25 +241,26 @@ let afterLogin = null;
 function openLogin(then) {
   afterLogin = then || null;
   open(`<h3>店家登入</h3><p style="margin:0">登入後就能開通店家、收客人預約，AI 估車不限次數。</p>
-    <button class="btn" id="lgG">用 Google 帳號登入</button>
-    <div style="display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px"><span style="flex:1;height:1px;background:var(--line)"></span>或用 Email 收驗證碼<span style="flex:1;height:1px;background:var(--line)"></span></div>
+    ${(CFG.google || !LIVE) ? `<button class="btn" id="lgG">用 Google 帳號登入</button>
+    <div style="display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px"><span style="flex:1;height:1px;background:var(--line)"></span>或用 Email 登入<span style="flex:1;height:1px;background:var(--line)"></span></div>` : ''}
     <form id="lgE" style="display:grid;gap:10px">
       <div class="field"><label for="lgM">Email</label><input id="lgM" type="email" autocomplete="email" required placeholder="you@example.com"></div>
-      <button class="btn ghost" type="submit">寄驗證碼給我</button></form>
+      <button class="btn ghost" type="submit">寄登入連結給我</button></form>
     <form id="lgV" style="display:none;gap:10px">
       <div class="field"><label for="lgC">信箱收到的 6 位數驗證碼</label><input id="lgC" inputmode="numeric" autocomplete="one-time-code" required></div>
       <button class="btn yel" type="submit">登入</button><span class="note" style="margin:0">也可以直接點信裡的登入連結。</span></form>
+    <p class="note" id="lgSent" hidden style="margin:0">信件可能要等一兩分鐘，也請看一下垃圾郵件匣。請用這台裝置打開信裡的連結。</p>
     <p class="err" id="lgErr" hidden></p>`);
   const err = (m) => { $('#lgErr').textContent = m; $('#lgErr').hidden = false; };
-  $('#lgG').addEventListener('click', async () => {
+  $('#lgG')?.addEventListener('click', async () => {
     if (afterLogin && afterLogin.claimId) store.set('aiche_pending_claim', afterLogin.claimId);
     try { await api.loginGoogle(); } catch (e) { err('Google 登入暫時無法使用，請改用 Email 驗證碼。'); }
   });
   $('#lgE').addEventListener('submit', async (e) => {
     e.preventDefault();
     const b = e.target.querySelector('button'); b.disabled = true; b.textContent = '寄送中⋯';
-    try { await api.sendCode($('#lgM').value.trim()); $('#lgV').style.display = 'grid'; $('#lgC').focus(); b.textContent = '已寄出，請收信'; }
-    catch (er) { b.disabled = false; b.textContent = '寄驗證碼給我'; err('寄送失敗，請確認 Email 或稍後再試。'); }
+    try { await api.sendCode($('#lgM').value.trim()); if (CFG.emailCode) { $('#lgV').style.display = 'grid'; $('#lgC').focus(); } b.textContent = '已寄出，請到信箱點登入連結'; $('#lgSent').hidden = false; }
+    catch (er) { b.disabled = false; b.textContent = '寄登入連結給我'; err('寄送失敗，請確認 Email，或稍後再試（同一個信箱短時間內不能一直寄）。'); }
   });
   $('#lgV').addEventListener('submit', async (e) => {
     e.preventDefault();
