@@ -107,6 +107,15 @@ function liveApi() {
     async valuations() { if (!user) return []; return chk(await sb.from('valuations').select('id,result,actual_price,created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50)); },
     async setActual(vid, p) { chk(await sb.from('valuations').update({ actual_price: p }).eq('id', vid)); },
     async valuate(images, labels) {
+      if (!CFG.aiEnabled) {
+        // AI 尚未開通：用範例結果走完整流程（試用次數、登入門檻都照常）
+        const member = !!(user && myShopCache);
+        const used = parseInt(store.get('aiche_test_used') || '0', 10) || 0;
+        if (!member && used >= FREE) return { error: 'trial_used', remaining: 0 };
+        await new Promise((r) => setTimeout(r, 1500));
+        if (!member) store.set('aiche_test_used', String(used + 1));
+        return { id: null, result: { ...SAMPLE_RESULT, notes: '測試版：AI 估價尚未開通，這是範例結果。' }, remaining: member ? null : FREE - used - 1 };
+      }
       const { data } = await sb.auth.getSession();
       const tok = data.session?.access_token || CFG.supabaseAnonKey;
       let r;
