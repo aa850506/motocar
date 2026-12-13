@@ -34,10 +34,15 @@ data = json.dumps({"img": img, "bikes": bikes, "sold": sold}, ensure_ascii=False
 (root / "bikes.js").write_text("window.__STOCK__=" + data + ";\n", encoding="utf-8")
 print(f"{len(bikes)} bikes, {len(img)} photos, {len(sold)} sold")
 
+# deal photos (成交照): photos/deals/*.jpg, newest file name first
+deals = sorted((p.relative_to(root).as_posix() for p in (root / "photos" / "deals").glob("*.jpg")), reverse=True)
+(root / "deals.js").write_text("window.__DEALS__=" + json.dumps(deals) + ";\n", encoding="utf-8")
+print(f"{len(deals)} deal photos")
+
 # cache-busting: point index.html at the current version of bikes.js / rates.js
 import hashlib, re
 html = (root / "index.html").read_text(encoding="utf-8")
-for name in ("bikes.js", "rates.js"):
+for name in ("bikes.js", "deals.js", "rates.js"):
     v = hashlib.md5((root / name).read_bytes()).hexdigest()[:10]
     html = re.sub(r'<script src="' + re.escape(name) + r'(\?v=[0-9a-f]+)?"></script>', f'<script src="{name}?v={v}"></script>', html)
 (root / "index.html").write_text(html, encoding="utf-8")
