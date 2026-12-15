@@ -1,5 +1,140 @@
 [
  {
+  "id": "mux-0768",
+  "title": "2018 光陽 KYMCO Racing S 150 白黑",
+  "year": 2018,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/mux-0768.jpg",
+  "i18n": {
+   "en": {
+    "title": "2018 KYMCO Racing S 150 white & black"
+   },
+   "vi": {
+    "title": "KYMCO Racing S 150 trắng phối đen 2018"
+   }
+  }
+ },
+ {
+  "id": "mcv-1365",
+  "title": "2015 PGO 摩特動力 BON 125 白黑",
+  "year": 2015,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/mcv-1365.jpg",
+  "i18n": {
+   "en": {
+    "title": "2015 PGO BON 125 white & black"
+   },
+   "vi": {
+    "title": "PGO BON 125 trắng phối đen 2015"
+   }
+  }
+ },
+ {
+  "id": "nzt-7000",
+  "title": "2024 三陽 SYM DRG(NEW) BT 158 TCS Keyless 灰藍",
+  "year": 2024,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/nzt-7000.jpg",
+  "i18n": {
+   "en": {
+    "title": "2024 SYM DRG(NEW) BT 158 TCS Keyless grey & blue"
+   },
+   "vi": {
+    "title": "SYM DRG(NEW) BT 158 TCS Keyless xám phối xanh 2024"
+   }
+  }
+ },
+ {
+  "id": "myd-2120",
+  "title": "2018 山葉 YAMAHA MT-15 ABS 黑藍",
+  "year": 2018,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/myd-2120.jpg",
+  "i18n": {
+   "en": {
+    "title": "2018 YAMAHA MT-15 ABS black & blue"
+   },
+   "vi": {
+    "title": "YAMAHA MT-15 ABS đen phối xanh 2018"
+   }
+  }
+ },
+ {
+  "id": "nfd-0881",
+  "title": "2020 光陽 KYMCO Racing S 125 ABS 白黑",
+  "year": 2020,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/nfd-0881.jpg",
+  "i18n": {
+   "en": {
+    "title": "2020 KYMCO Racing S 125 ABS white & black"
+   },
+   "vi": {
+    "title": "KYMCO Racing S 125 ABS trắng phối đen 2020"
+   }
+  }
+ },
+ {
+  "id": "mjt-3085",
+  "title": "2017 山葉 YAMAHA FORCE 155 白黑",
+  "year": 2017,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/mjt-3085.jpg",
+  "i18n": {
+   "en": {
+    "title": "2017 YAMAHA FORCE 155 white & black"
+   },
+   "vi": {
+    "title": "YAMAHA FORCE 155 trắng phối đen 2017"
+   }
+  }
+ },
+ {
+  "id": "nqr-3578",
+  "title": "2023 光陽 KYMCO KRV 180 TCS 皮帶版 銀灰黑",
+  "year": 2023,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/nqr-3578.jpg",
+  "i18n": {
+   "en": {
+    "title": "2023 KYMCO KRV 180 TCS Belt Version Silver/Grey"
+   },
+   "vi": {
+    "title": "KYMCO KRV 180 TCS bản dây curoa xám bạc 2023"
+   }
+  }
+ },
+ {
+  "id": "nwe-0260",
+  "title": "2023 山葉 YAMAHA AUGUR 155 TCS 消光灰綠",
+  "year": 2023,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/nwe-0260.jpg",
+  "i18n": {
+   "en": {
+    "title": "2023 YAMAHA AUGUR 155 TCS Matte Grey-Green"
+   },
+   "vi": {
+    "title": "YAMAHA AUGUR 155 TCS xanh xám nhám 2023"
+   }
+  }
+ },
+ {
+  "id": "mkg-3955",
+  "title": "2016 光陽 KYMCO X-sense 125 白色",
+  "year": 2016,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/mkg-3955.jpg",
+  "i18n": {
+   "en": {
+    "title": "2016 KYMCO X-sense 125 White"
+   },
+   "vi": {
+    "title": "KYMCO X-sense 125 trắng 2016"
+   }
+  }
+ },
+ {
   "id": "mtk-6538",
   "title": "2018 光陽 KYMCO 雷霆S 150 黑",
   "year": 2018,
