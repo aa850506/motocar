@@ -1,5 +1,35 @@
 [
  {
+  "id": "mqg-1981",
+  "title": "2018 山葉 YAMAHA 勁戰四代 125 黑",
+  "year": 2018,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/mqg-1981.jpg",
+  "i18n": {
+   "en": {
+    "title": "2018 YAMAHA Cygnus-X gen 4 125 black"
+   },
+   "vi": {
+    "title": "YAMAHA Cygnus-X đời 4 125 đen 2018"
+   }
+  }
+ },
+ {
+  "id": "sym-drg-2021",
+  "title": "2021 三陽 SYM DRG BT 158 ABS 白",
+  "year": 2021,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/sym-drg-2021.jpg",
+  "i18n": {
+   "en": {
+    "title": "2021 SYM DRG BT 158 ABS White"
+   },
+   "vi": {
+    "title": "SYM DRG BT 158 ABS trắng 2021"
+   }
+  }
+ },
+ {
   "id": "mux-0768",
   "title": "2018 光陽 KYMCO Racing S 150 白黑",
   "year": 2018,
