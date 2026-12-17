@@ -1,7 +1,12 @@
-"""從 Google Sheet「115」匯出的 xlsx 產生 inventory.json（員工專區用）。
+"""從 Google Sheet「115」匯出的 xlsx 產生 inventory.enc（員工專區用，用員工密碼加密）。
 只放車號、車款、年份、入庫日期、是否上架，不放成本與利潤。
-用法：python3 tools/inventory.py 115.xlsx"""
-import json, re, sys, datetime, openpyxl
+用法：STAFF_PW=密碼 python3 tools/inventory.py 115.xlsx
+密碼不要寫進程式或 commit。"""
+import json, re, sys, os, base64, datetime, openpyxl
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+from cryptography.hazmat.primitives import hashes
+ITER = 300000
 
 FIX = {'NDK-6206': 'NDX-6206', 'NFK-9111': 'NKF-9111', 'NAU-6901': 'NAN-6901'}
 PLATE = re.compile(r'\b([A-Z0-9]{2,4}-[A-Z0-9]{2,4})\b')
@@ -43,5 +48,15 @@ for r in wb['庫存表'].iter_rows(values_only=True):
                  'group': names.setdefault(group(r[2]).upper(), group(r[2])), 'year': ymd(r[4]), 'inDate': str(r[8] or '').strip() if r[8] else '',
                  'listed': bool(r[9]), 'onSite': p in site})
 out = {'updated': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'cars': cars}
-json.dump(out, open('inventory.json', 'w'), ensure_ascii=False, indent=1)
+pw = os.environ['STAFF_PW'].encode()
+# 沿用舊的 salt，員工手機記住的密碼在庫存更新後仍然有效
+try:
+    salt = base64.b64decode(json.load(open('inventory.enc'))['salt'])
+except Exception:
+    salt = os.urandom(16)
+iv = os.urandom(12)
+key = PBKDF2HMAC(hashes.SHA256(), 32, salt, ITER).derive(pw)
+ct = AESGCM(key).encrypt(iv, json.dumps(out, ensure_ascii=False).encode(), None)
+b = lambda x: base64.b64encode(x).decode()
+json.dump({'v': 1, 'iter': ITER, 'salt': b(salt), 'iv': b(iv), 'data': b(ct)}, open('inventory.enc', 'w'))
 print(len(cars), 'cars in stock;', len(sold), 'sold plates excluded')
