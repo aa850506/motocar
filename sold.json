@@ -1,5 +1,50 @@
 [
  {
+  "id": "nan-6901",
+  "title": "2019 光陽 KYMCO MANY 110 消光灰",
+  "year": 2019,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/nan-6901.jpg",
+  "i18n": {
+   "en": {
+    "title": "2019 KYMCO MANY 110 Matte Grey"
+   },
+   "vi": {
+    "title": "KYMCO MANY 110 xám nhám 2019"
+   }
+  }
+ },
+ {
+  "id": "ncz-8320",
+  "title": "2020 PGO 摩特動力 JBUBU 115 ABS 白",
+  "year": 2020,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/ncz-8320.jpg",
+  "i18n": {
+   "en": {
+    "title": "2020 PGO JBUBU 115 ABS White & Grey"
+   },
+   "vi": {
+    "title": "PGO JBUBU 115 ABS trắng phối xám 2020"
+   }
+  }
+ },
+ {
+  "id": "139-khs",
+  "title": "2013 山葉 YAMAHA 勁戰三代 125 白",
+  "year": 2013,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/139-khs.jpg",
+  "i18n": {
+   "en": {
+    "title": "2013 YAMAHA Cygnus-X Gen 3 125 White"
+   },
+   "vi": {
+    "title": "YAMAHA Cygnus-X đời 3 125 trắng 2013"
+   }
+  }
+ },
+ {
   "id": "313-muu",
   "title": "2014 山葉 YAMAHA 勁戰三代 125 奶白",
   "year": 2014,
