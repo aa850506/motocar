@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e0e0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="車輛寶庫員工">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" href="logo.png">
+<title>車輛寶庫 員工專區</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fafaf7,#121212);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#111,#efede8);--mute:light-dark(#5c5c5c,#a9a7a2);--line:light-dark(#e1dfd9,#333);--red:#c62828;--ok:light-dark(#1b7a43,#5bd08f);--warn:light-dark(#9a5b00,#f0b45a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;padding-bottom:84px}
+header{background:#0e0e0e;color:#fff;padding:14px 16px calc(12px) ;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header img{width:40px;height:40px;border-radius:50%;background:#fff}
+header b{font-size:18px;display:block;line-height:1.2}
+header small{color:#bdb8b0;font-size:12px}
+main{max-width:860px;margin:0 auto;padding:16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;padding:10px 0 12px;cursor:pointer}
+nav button span{display:block;font-size:20px;line-height:1.2}
+nav button[aria-current=true]{color:var(--ink);font-weight:700}
+section[hidden]{display:none}
+h2{font-size:20px;margin:4px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:24px}
+.stats small{color:var(--mute);font-size:12px}
+input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:6px;margin:10px 0;overflow-x:auto}
+.chip{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.grp>button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.grp>button b{flex:1;font-size:17px}
+.grp .n{font-size:22px;font-weight:800}
+.grp .n small{font-size:13px;font-weight:400;color:var(--mute);margin-left:2px}
+.bar{height:6px;border-radius:3px;background:var(--line);width:70px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.cars{border-top:1px solid var(--line)}
+.car{display:flex;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.car:last-child{border:0}
+.car code{font:700 15px ui-monospace,monospace;min-width:86px}
+.car .m{flex:1;color:var(--mute)}
+.tag{font-size:12px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.tag.on{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.tag.off{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:17px;padding:14px;margin-top:18px;cursor:pointer}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);font-weight:400;font-size:15px;padding:10px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.shots div{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:var(--line)}
+.shots img{width:100%;height:100%;object-fit:cover}
+.shots button{position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:24px;height:24px;background:#000a;color:#fff;cursor:pointer}
+.shots span{position:absolute;left:4px;bottom:4px;background:#000a;color:#fff;font-size:11px;border-radius:4px;padding:0 5px}
+.pick{display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:12px;padding:22px;color:var(--mute);cursor:pointer;margin-top:6px}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px}
+.msg.ok{background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.msg.err{background:color-mix(in srgb,var(--red) 15%,transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card .th{display:flex;gap:6px;overflow-x:auto;margin-top:8px}
+.card .th img{width:72px;height:96px;object-fit:cover;border-radius:6px;flex:none}
+.note{color:var(--mute);font-size:13px}
+.steps{counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:0 0 10px 34px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);text-align:center;font-size:13px;line-height:24px;font-weight:700}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt=""><div><b>車輛寶庫 員工專區</b><small id="upd">載入中…</small></div></header>
+<main>
+
+<!-- 1. 庫存總覽：資料來自 Excel「115」庫存表（inventory.json），扣掉各月銷售表已賣的車 -->
+<section id="pInv">
+ <div class="stats"><div><b id="sAll">–</b><small>在庫總數</small></div><div><b id="sOn">–</b><small>已上官網</small></div><div><b id="sOff">–</b><small>還沒上架</small></div></div>
+ <input id="q" type="search" placeholder="搜尋車款或車號，例如 MANY、四代、5160">
+ <div class="chips" id="fil">
+  <button class="chip" data-f="all" aria-pressed="true">全部</button>
+  <button class="chip" data-f="off" aria-pressed="false">還沒上架</button>
+  <button class="chip" data-f="on" aria-pressed="false">已上官網</button>
+ </div>
+ <div id="groups"></div>
+</section>
+
+<!-- 2. 新車登記：手機拍照 → 上傳到「待上架」 -->
+<section id="pAdd" hidden>
+ <h2>新車登記</h2>
+ <label for="fPlate">車牌 *</label><input id="fPlate" placeholder="例如 NRP-8308" autocapitalize="characters" autocomplete="off">
+ <div class="row">
+  <div><label for="fModel">車款</label><input id="fModel" placeholder="例如 迪爵 125"></div>
+  <div><label for="fColor">顏色</label><input id="fColor" placeholder="例如 藍"></div>
+ </div>
+ <div class="row">
+  <div><label for="fYear">出廠年月</label><input id="fYear" placeholder="例如 2023/03"></div>
+  <div><label for="fKm">里程（公里）</label><input id="fKm" inputmode="numeric" placeholder="例如 10909"></div>
+ </div>
+ <div class="row">
+  <div><label for="fPrice">售價</label><input id="fPrice" inputmode="numeric" placeholder="例如 36000"></div>
+  <div><label for="fBy">登記人</label><input id="fBy" placeholder="你的名字"></div>
+ </div>
+ <label for="fNote">備註（車況、改裝、特色）</label><textarea id="fNote" rows="2" placeholder="例如 新換輪胎、原廠排氣管"></textarea>
+ <label>照片 *（第一張當封面，建議 8 張：左前、正前、右前、右後、左側、右側、左後、正後）</label>
+ <label class="pick" for="fPh">＋ 拍照或選照片</label>
+ <input id="fPh" type="file" accept="image/*" multiple hidden>
+ <div class="shots" id="shots"></div>
+ <button class="btn" id="send">送出到待上架</button>
+ <div id="sendMsg"></div>
+ <p class="note">照片會自動縮小再上傳。送出後會出現在「待上架」，由 AI 整理車款介紹，老闆確認後才會上官網。</p>
+</section>
+
+<!-- 3. 待上架：員工送出、還沒整理上架的車 -->
+<section id="pQueue" hidden>
+ <h2>待上架</h2>
+ <div id="queue"><p class="note">載入中…</p></div>
+ <button class="btn ghost" id="reQ">重新整理</button>
+</section>
+
+<!-- 4. 設定：上傳金鑰（只存在這支手機） -->
+<section id="pSet" hidden>
+ <h2>設定</h2>
+ <div class="card">
+  <h3>上傳金鑰</h3>
+  <p class="note" id="tokState"></p>
+  <label for="tok">貼上金鑰（只會存在這支手機，不會給別人看到）</label>
+  <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+  <button class="btn" id="saveTok">儲存</button>
+  <button class="btn ghost" id="clrTok">清除這支手機的金鑰</button>
+ </div>
+ <div class="card">
+  <h3>加到手機主畫面</h3>
+  <ol class="steps">
+   <li>iPhone：用 Safari 開這一頁 → 下方「分享」→「加入主畫面」。</li>
+   <li>Android：用 Chrome 開這一頁 → 右上「⋮」→「加到主畫面」。</li>
+  </ol>
+ </div>
+</section>
+
+</main>
+<nav>
+ <button data-p="pInv" aria-current="true"><span>📦</span>庫存</button>
+ <button data-p="pAdd" aria-current="false"><span>📷</span>新車登記</button>
+ <button data-p="pQueue" aria-current="false"><span>🕒</span>待上架</button>
+ <button data-p="pSet" aria-current="false"><span>⚙️</span>設定</button>
+</nav>
+<script>
+const REPO='aa850506/motocar',BRANCH='main';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+/* 分頁 */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x===b));
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==b.dataset.p);
+ if(b.dataset.p==='pQueue')loadQueue();if(b.dataset.p==='pSet')showTok();scrollTo(0,0);
+});
+
+/* ---------- 1. 庫存總覽 ---------- */
+let INV=[],filt='all',open=new Set();
+fetch('inventory.json?'+Date.now()).then(r=>r.json()).then(d=>{INV=d.cars;$('#upd').textContent='庫存更新：'+d.updated;renderInv()}).catch(()=>$('#upd').textContent='庫存資料載入失敗');
+const norm=s=>String(s||'').toLowerCase().replace(/[\s\-]/g,'');
+function renderInv(){
+ $('#sAll').textContent=INV.length;$('#sOn').textContent=INV.filter(c=>c.onSite).length;$('#sOff').textContent=INV.filter(c=>!c.onSite).length;
+ const q=norm($('#q').value);
+ const list=INV.filter(c=>(filt==='all'||(filt==='on')===c.onSite)&&(!q||norm([c.group,c.model,c.brand,c.plate].join(' ')).includes(q)));
+ const g={};list.forEach(c=>(g[c.group]??=[]).push(c));
+ const keys=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b,'zh-Hant'));
+ $('#groups').innerHTML=keys.length?keys.map(k=>{const cs=g[k],on=cs.filter(c=>c.onSite).length,op=open.has(k)||!!q;
+  return `<div class="grp"><button data-g="${esc(k)}" aria-expanded="${op}"><b>${esc(k)}</b><span class="bar" title="已上官網 ${on} 台"><i style="width:${on/cs.length*100}%"></i></span><span class="n">${cs.length}<small>台</small></span></button>${op?`<div class="cars">${cs.map(c=>`<div class="car"><code>${esc(c.plate)}</code><span class="m">${esc([c.brand,c.model,c.year].filter(Boolean).join(' · '))}${c.inDate?'<br>入庫 '+esc(c.inDate):''}</span><span class="tag ${c.onSite?'on':'off'}">${c.onSite?'已上架':'未上架'}</span></div>`).join('')}</div>`:''}</div>`}).join(''):'<p class="note">沒有符合的車</p>';
+}
+$('#q').oninput=renderInv;
+$('#fil').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.f;document.querySelectorAll('#fil .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderInv()};
+$('#groups').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const k=b.dataset.g;open.has(k)?open.delete(k):open.add(k);renderInv()};
+
+/* ---------- GitHub 上傳（一次送出 = 一筆紀錄） ---------- */
+const tok=()=>store.get('motocar-staff-token');
+async function gh(path,opt={}){
+ const r=await fetch('https://api.github.com/repos/'+REPO+path,{...opt,headers:{Accept:'application/vnd.github+json',...(tok()?{Authorization:'Bearer '+tok()}:{}),...(opt.body?{'Content-Type':'application/json'}:{})}});
+ if(!r.ok)throw new Error(r.status===401?'金鑰無效或過期，請到「設定」重新貼上':r.status===403||r.status===404?'金鑰沒有上傳權限（'+r.status+'）':'上傳失敗（'+r.status+'）');
+ return r.status===204?null:r.json();
+}
+async function commitFiles(files,message){ // files: [{path, base64}]
+ const ref=await gh(`/git/ref/heads/${BRANCH}`),base=await gh('/git/commits/'+ref.object.sha);
+ const tree=[];
+ for(const f of files){const b=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:f.base64,encoding:'base64'})});tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha})}
+ const t=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:base.tree.sha,tree})});
+ const c=await gh('/git/commits',{method:'POST',body:JSON.stringify({message,tree:t.sha,parents:[ref.object.sha]})});
+ await gh(`/git/refs/heads/${BRANCH}`,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
+}
+const b64text=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+
+/* ---------- 2. 新車登記 ---------- */
+let shots=[]; // {blob,url}
+async function shrink(file){ // 長邊縮到 1600px、JPEG 0.85
+ const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+ const k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),cv=document.createElement('canvas');
+ cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+ return new Promise(r=>cv.toBlob(r,'image/jpeg',.85));
+}
+$('#fPh').onchange=async e=>{
+ for(const f of e.target.files){try{const b=await shrink(f);shots.push({blob:b,url:URL.createObjectURL(b)})}catch{alert('有一張照片讀不到：'+f.name)}}
+ e.target.value='';drawShots();
+};
+function drawShots(){$('#shots').innerHTML=shots.map((s,i)=>`<div><img src="${s.url}" alt=""><span>${i?i+1:'封面'}</span><button data-i="${i}" aria-label="刪除這張">×</button></div>`).join('')}
+$('#shots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;URL.revokeObjectURL(shots[i].url);shots.splice(i,1);drawShots()};
+['fBy'].forEach(id=>{$('#'+id).value=store.get('motocar-staff-'+id)||''});
+const toB64=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(blob)});
+$('#send').onclick=async()=>{
+ const msg=(t,ok)=>$('#sendMsg').innerHTML=`<div class="msg ${ok?'ok':'err'}">${esc(t)}</div>`;
+ const plate=$('#fPlate').value.trim().toUpperCase().replace(/\s+/g,'');
+ if(!/^[A-Z0-9]{2,4}-[A-Z0-9]{2,4}$/.test(plate))return msg('車牌格式不對，例如 NRP-8308');
+ if(!shots.length)return msg('請至少放一張照片');
+ if(!tok())return msg('這支手機還沒設定上傳金鑰，請先到「設定」貼上');
+ const info={plate,model:$('#fModel').value.trim(),color:$('#fColor').value.trim(),year:$('#fYear').value.trim(),mileage:$('#fKm').value.replace(/\D/g,''),price:$('#fPrice').value.replace(/\D/g,''),note:$('#fNote').value.trim(),by:$('#fBy').value.trim(),photos:shots.length,at:new Date().toISOString()};
+ store.set('motocar-staff-fBy',info.by);
+ const btn=$('#send');btn.disabled=true;btn.textContent='上傳中…';
+ try{
+  const files=[{path:`intake/${plate}/info.json`,base64:b64text(JSON.stringify(info,null,1))}];
+  for(let i=0;i<shots.length;i++){btn.textContent=`準備照片 ${i+1}/${shots.length}…`;files.push({path:`intake/${plate}/${i+1}.jpg`,base64:await toB64(shots[i].blob)})}
+  btn.textContent='上傳中…';
+  await commitFiles(files,`員工登記新車 ${plate}${info.by?'（'+info.by+'）':''}`);
+  msg(`✅ ${plate} 已送出，共 ${shots.length} 張照片。會出現在「待上架」。`,true);
+  shots.forEach(s=>URL.revokeObjectURL(s.url));shots=[];drawShots();
+  ['fPlate','fModel','fColor','fYear','fKm','fPrice','fNote'].forEach(id=>$('#'+id).value='');
+ }catch(e){msg('❌ '+e.message)}
+ btn.disabled=false;btn.textContent='送出到待上架';
+};
+
+/* ---------- 3. 待上架 ---------- */
+async function loadQueue(){
+ const box=$('#queue');box.innerHTML='<p class="note">載入中…</p>';
+ try{
+  const r=await fetch(`https://api.github.com/repos/${REPO}/contents/intake?ref=${BRANCH}&t=${Date.now()}`,{headers:tok()?{Authorization:'Bearer '+tok()}:{}});
+  if(r.status===404){box.innerHTML='<p class="note">目前沒有待上架的車。</p>';return}
+  const dirs=(await r.json()).filter(d=>d.type==='dir');
+  if(!dirs.length){box.innerHTML='<p class="note">目前沒有待上架的車。</p>';return}
+  const raw=p=>`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${p}`;
+  const items=await Promise.all(dirs.map(async d=>{let info={};try{info=await (await fetch(raw(d.path+'/info.json')+'?t='+Date.now())).json()}catch{}return{d,info}}));
+  items.sort((a,b)=>String(b.info.at).localeCompare(String(a.info.at)));
+  box.innerHTML=items.map(({d,info})=>`<div class="card"><h3>${esc(d.name)} <span class="tag off">待整理</span></h3>
+   <div class="note">${esc([info.model,info.color,info.year,info.mileage&&Number(info.mileage).toLocaleString()+' km',info.price&&'$'+Number(info.price).toLocaleString()].filter(Boolean).join(' · ')||'沒有填資料')}</div>
+   ${info.note?`<div class="note">備註：${esc(info.note)}</div>`:''}
+   <div class="note">${esc(info.by||'')} ${info.at?esc(new Date(info.at).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})):''}</div>
+   <div class="th">${Array.from({length:Math.min(+info.photos||0,10)},(_,i)=>`<img loading="lazy" src="${raw(d.path+'/'+(i+1)+'.jpg')}" alt="">`).join('')}</div></div>`).join('')
+   +'<p class="note">AI 整理：跟 Claude 說「整理待上架」，就會依照片和資料寫好車款介紹（中、英、越），確認後上官網並清掉這裡的資料。</p>';
+ }catch(e){box.innerHTML=`<div class="msg err">讀取失敗：${esc(e.message)}</div>`}
+}
+$('#reQ').onclick=loadQueue;
+
+/* ---------- 4. 設定 ---------- */
+function showTok(){$('#tokState').textContent=tok()?'✅ 這支手機已設定金鑰，可以上傳。':'這支手機還沒設定金鑰，無法上傳照片（看庫存不需要）。'}
+$('#saveTok').onclick=()=>{const v=$('#tok').value.trim();if(!v)return;store.set('motocar-staff-token',v);$('#tok').value='';showTok()};
+$('#clrTok').onclick=()=>{store.set('motocar-staff-token',null);showTok()};
+</script>
+</body>
+</html>
