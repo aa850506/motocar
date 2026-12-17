@@ -427,6 +427,10 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <script src="deals.js?v=c2f230c17a"></script>
 <script src="rates.js?v=db6f5dff5d"></script>
 <script>
+/* 重新整理一律回到最上面（不要停在上次看的位置） */
+try{history.scrollRestoration='manual'}catch(e){}
+addEventListener('load',()=>{if(!location.hash||location.hash==='#')scrollTo(0,0)});
+addEventListener('pageshow',e=>{if(e.persisted&&!location.hash)scrollTo(0,0)});
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const STATIC=window.__STOCK__||null;
