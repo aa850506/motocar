@@ -1,5 +1,20 @@
 [
  {
+  "id": "313-muu",
+  "title": "2014 山葉 YAMAHA 勁戰三代 125 奶白",
+  "year": 2014,
+  "soldAt": "2026-12",
+  "thumb": "photos/sold/313-muu.jpg",
+  "i18n": {
+   "en": {
+    "title": "2014 YAMAHA Cygnus-X Gen 3 125 Cream White"
+   },
+   "vi": {
+    "title": "YAMAHA Cygnus-X đời 3 125 trắng kem 2014"
+   }
+  }
+ },
+ {
   "id": "mqg-1981",
   "title": "2018 山葉 YAMAHA 勁戰四代 125 黑",
   "year": 2018,
