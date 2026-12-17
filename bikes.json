@@ -1,5 +1,128 @@
 [
  {
+  "id": "ply-7531",
+  "title": "2018 光陽 KYMCO 雷霆S 150 白黑",
+  "brand": "光陽 KYMCO",
+  "model": "雷霆S 150 Racing S",
+  "category": "速克達",
+  "condition": "二手",
+  "year": 2018,
+  "mileage": 37286,
+  "cc": "150 cc",
+  "color": "白黑",
+  "price": 45000,
+  "status": "在售",
+  "desc": "2018 年光陽雷霆S 150（Racing S），里程 37,286 公里。150 cc 可上快速道路，金色輪框搭配改裝排氣管，外型帥氣、動力足。全車照片都在這裡，歡迎來店看車試乘。",
+  "highlights": [
+   "150 cc 可上快速道路",
+   "金色輪框",
+   "改裝排氣管"
+  ],
+  "tags": [
+   "雷霆S",
+   "Racing S",
+   "雷霆"
+  ],
+  "i18n": {
+   "en": {
+    "title": "2018 KYMCO Racing S 150 white & black",
+    "brand": "KYMCO",
+    "model": "Racing S 150",
+    "color": "white & black",
+    "desc": "2018 KYMCO Racing S 150, 37,286 km. 150 cc, so it can ride on expressways; gold wheels and an aftermarket exhaust give it a sharp look and strong pull. Every photo of the bike is here; you are welcome to visit for a look and a test ride.",
+    "highlights": [
+     "150 cc, expressway legal",
+     "Gold wheels",
+     "Aftermarket exhaust"
+    ]
+   },
+   "vi": {
+    "title": "KYMCO Racing S 150 trắng phối đen 2018",
+    "brand": "KYMCO",
+    "model": "Racing S 150",
+    "color": "trắng phối đen",
+    "desc": "KYMCO Racing S 150 năm 2018, đã đi 37.286 km. Máy 150 cc được chạy đường cao tốc nhanh, mâm vàng và pô độ, dáng đẹp, máy khỏe. Ảnh xe đầy đủ ở đây, mời bạn ghé cửa hàng xem và chạy thử.",
+    "highlights": [
+     "150 cc chạy được đường nhanh",
+     "Mâm vàng",
+     "Pô độ"
+    ]
+   }
+  },
+  "photos": [
+   "photos/ply-7531/1.jpg",
+   "photos/ply-7531/2.jpg",
+   "photos/ply-7531/3.jpg",
+   "photos/ply-7531/4.jpg",
+   "photos/ply-7531/5.jpg",
+   "photos/ply-7531/6.jpg",
+   "photos/ply-7531/7.jpg",
+   "photos/ply-7531/8.jpg"
+  ],
+  "createdAt": 1797483559229
+ },
+ {
+  "id": "nng-8389",
+  "title": "2021 三陽 SYM JET SL 125 ABS 白黑",
+  "brand": "三陽 SYM",
+  "model": "JET SL 125 ABS",
+  "category": "速克達",
+  "condition": "二手",
+  "year": 2021,
+  "mileage": 21989,
+  "cc": "125 cc",
+  "color": "白黑",
+  "price": 66000,
+  "status": "在售",
+  "desc": "2021 年三陽 JET SL 125 ABS，里程 21,989 公里。ABS 煞車、運動化車身，加速有力又好操控，通勤代步都很適合。全車照片都在這裡，歡迎來店看車試乘。",
+  "highlights": [
+   "ABS 防鎖死煞車",
+   "里程 2 萬多公里",
+   "運動化外型"
+  ],
+  "tags": [
+   "JETSL",
+   "JET SL"
+  ],
+  "i18n": {
+   "en": {
+    "title": "2021 SYM JET SL 125 ABS white & black",
+    "brand": "SYM",
+    "model": "JET SL 125 ABS",
+    "color": "white & black",
+    "desc": "2021 SYM JET SL 125 ABS, 21,989 km. ABS brakes and a sporty body, punchy and easy to handle — great for commuting. Every photo of the bike is here; you are welcome to visit for a look and a test ride.",
+    "highlights": [
+     "ABS anti-lock brakes",
+     "Just under 22,000 km",
+     "Sporty styling"
+    ]
+   },
+   "vi": {
+    "title": "SYM JET SL 125 ABS trắng phối đen 2021",
+    "brand": "SYM",
+    "model": "JET SL 125 ABS",
+    "color": "trắng phối đen",
+    "desc": "SYM JET SL 125 ABS năm 2021, đã đi 21.989 km. Phanh ABS, dáng thể thao, tăng tốc tốt và dễ điều khiển, rất hợp đi làm hằng ngày. Ảnh xe đầy đủ ở đây, mời bạn ghé cửa hàng xem và chạy thử.",
+    "highlights": [
+     "Phanh ABS chống bó cứng",
+     "Mới đi gần 22.000 km",
+     "Kiểu dáng thể thao"
+    ]
+   }
+  },
+  "photos": [
+   "photos/nng-8389/1.jpg",
+   "photos/nng-8389/2.jpg",
+   "photos/nng-8389/3.jpg",
+   "photos/nng-8389/4.jpg",
+   "photos/nng-8389/5.jpg",
+   "photos/nng-8389/6.jpg",
+   "photos/nng-8389/7.jpg",
+   "photos/nng-8389/8.jpg"
+  ],
+  "createdAt": 1797483559230
+ },
+ {
   "id": "mpx-6973",
   "title": "2018 台鈴 SUZUKI GSX-R150 ABS 消光黑",
   "brand": "台鈴 SUZUKI",
