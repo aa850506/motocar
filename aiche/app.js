@@ -162,13 +162,13 @@ async function loadShops() {
 }
 function render() {
   const q = $('#q').value.trim(), a = $('#area').value || '全部地區';
-  const r = SHOPS.filter((s) => (a === '全部地區' || s.area === a) && (!q || (s.name || '').includes(q) || (s.address || '').includes(q)) && (!pick.size || (s.brands || []).some((b) => pick.has(b))))
+  const r = SHOPS.filter((s) => (a === '全部地區' || s.area === a) && (!q || (s.name || '').includes(q) || (s.address || '').includes(q)) && (!pick.size || !(s.brands || []).length || s.brands.some((b) => pick.has(b))))
     .sort((x, y) => !!y.owner_id - !!x.owner_id);
-  $('#count').textContent = `找到 ${r.length} 間車行`;
+  $('#count').textContent = r.length > 300 ? `找到 ${r.length} 間車行（先顯示 300 間，可用地區或店名縮小範圍）` : `找到 ${r.length} 間車行`;
   $('#list').innerHTML = r.length ? r.slice(0, 300).map((s) => `<button class="shop" data-id="${esc(s.id)}">
     <div style="display:flex;justify-content:space-between;gap:8px;width:100%;align-items:center"><h3>${esc(s.name)}</h3>${s.owner_id ? '<span class="tag ok">✓ 認證店</span>' : '<span class="tag no">尚未開通</span>'}</div>
     <div class="addr">${esc(s.area)}${s.area && s.address ? '・' : ''}${esc(s.address)}</div>
-    <div class="bl">${(s.brands || []).map((b) => `<span>${esc(b)}</span>`).join('')}</div>
+    <div class="bl">${(s.brands || []).length ? s.brands.map((b) => `<span>${esc(b)}</span>`).join('') : '<span style="opacity:.7">品牌待店家補充</span>'}</div>
     <div style="font-size:14px;color:${s.owner_id ? 'var(--ok)' : 'var(--mute)'};font-weight:700">${s.owner_id ? '可線上預約保養' : '僅顯示基本資料'}</div>
   </button>`).join('') : `<div class="empty">${SHOPS.length ? '這個條件下找不到車行，試試換個地區或品牌。' : '目前還沒有車行資料。'}</div>`;
 }
